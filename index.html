@@ -374,11 +374,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 
 <nav class="site-nav">
   <div class="nav-inner">
-    <button class="nav-btn active" onclick="switchView(this,'global')"><span class="material-symbols-outlined">public</span>Global</button>
-    <button class="nav-btn" onclick="switchView(this,'1era División')"><span class="material-symbols-outlined">military_tech</span>1era División</button>
-    <button class="nav-btn" onclick="switchView(this,'2da División')"><span class="material-symbols-outlined">workspace_premium</span>2da División</button>
-    <button class="nav-btn" onclick="switchView(this,'3era División 1')"><span class="material-symbols-outlined">star</span>3era Div 1</button>
-    <button class="nav-btn" onclick="switchView(this,'3era División 2')"><span class="material-symbols-outlined">star_half</span>3era Div 2</button>
+    <button class="nav-btn active" onclick="switchView(this,'global')"><span class="material-symbols-outlined">home</span>Home</button>
     <button class="nav-btn" onclick="switchView(this,'registro')"><span class="material-symbols-outlined">app_registration</span>Registra tu Club</button>
   </div>
 </nav>
@@ -494,7 +490,7 @@ function switchView(btn,id){
   btn.classList.add('active');
   document.getElementById('view-'+id).classList.add('active');
   curDiv=id;
-  document.title = id==='global' ? 'LSMI · Estadísticas Oficiales 2026' : id+' · LSMI';
+  document.title = id==='global' ? 'LSMI · Liga San Miguel de Ibarra 2026' : id==='registro' ? 'Registra tu Club · LSMI' : id+' · LSMI';
   document.body.classList.toggle('division-activa', id!=='global'&&id!=='registro');
   if(id==='registro'){
     renderRegistroView();
@@ -623,6 +619,46 @@ function buildGlobal(){
   }
 
   vg.innerHTML=`
+  <!-- CAMPEONES -->
+  <div style="margin-bottom:28px">
+    <div class="s-eyebrow">Temporada 2026 · Campeones</div>
+    <h2 class="s-title" style="margin-bottom:18px">🏆 Liga San Miguel de Ibarra</h2>
+
+    <!-- 1era División podio -->
+    <div style="background:linear-gradient(135deg,rgba(200,16,46,.10),rgba(200,16,46,.03));border:1px solid rgba(200,16,46,.25);border-radius:14px;padding:18px 16px 14px;margin-bottom:12px">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:14px;text-align:center">1era División — Serie A</div>
+      <div style="display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;text-align:center">
+        <!-- 2do lugar -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;color:var(--text3);text-transform:uppercase">Vicecampeón</div>
+          <div style="background:var(--surf);border:1px solid var(--border);border-radius:10px;width:52px;height:52px;display:flex;align-items:center;justify-content:center">
+            <span class="material-symbols-outlined" style="font-size:28px;color:#C0C0C0;font-variation-settings:'FILL' 1">emoji_events</span>
+          </div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:900;color:#C0C0C0;line-height:1.1;text-transform:uppercase">CA RACING</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:#C0C0C0;background:rgba(192,192,192,.12);border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;line-height:1">2</div>
+        </div>
+        <!-- 1er lugar -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;color:var(--gold);text-transform:uppercase">Campeón</div>
+          <div style="background:linear-gradient(135deg,rgba(200,164,0,.18),rgba(200,164,0,.06));border:2px solid var(--gold);border-radius:12px;width:68px;height:68px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(200,164,0,.25)">
+            <span class="material-symbols-outlined" style="font-size:38px;color:var(--gold);font-variation-settings:'FILL' 1">emoji_events</span>
+          </div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;color:var(--gold);line-height:1.1;text-transform:uppercase">ATHLAS FC</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--gold);background:rgba(200,164,0,.15);border-radius:8px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;line-height:1">1</div>
+        </div>
+        <!-- 3er lugar -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;color:#CD7F32;text-transform:uppercase">3er Lugar</div>
+          <div style="background:var(--surf);border:1px solid var(--border);border-radius:10px;width:52px;height:52px;display:flex;align-items:center;justify-content:center">
+            <span class="material-symbols-outlined" style="font-size:28px;color:#CD7F32;font-variation-settings:'FILL' 1">emoji_events</span>
+          </div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:900;color:#CD7F32;line-height:1.1;text-transform:uppercase">SPARTA FC</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:#CD7F32;background:rgba(205,127,50,.12);border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;line-height:1">3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div style="margin-bottom:22px">
     <div class="s-eyebrow">Temporada 2026</div>
     <h2 class="s-title">Estadística <span>Global</span> del Torneo</h2>
