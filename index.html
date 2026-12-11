@@ -1583,21 +1583,31 @@ function renderRegistroView(){
   el.innerHTML=`
 <div class="reg-wrap">
   <p class="reg-title">Registra tu Club</p>
-  <p class="reg-sub">Inscribe a tu equipo en la Liga San Miguel de Ibarra 2026. Recibirás un código único en tu correo.</p>
+  <p class="reg-sub">Inscribe a tu equipo en la Liga San Miguel de Ibarra <strong style="color:var(--red)">2027</strong>. Recibirás un código único en tu correo.</p>
+
+  <!-- Aviso de veracidad -->
+  <div style="display:flex;align-items:flex-start;gap:10px;background:rgba(212,160,23,.1);border:1px solid rgba(212,160,23,.35);border-radius:10px;padding:12px 14px;margin-bottom:22px">
+    <span class="material-symbols-outlined" style="font-size:18px;color:var(--gold);flex-shrink:0;margin-top:1px">info</span>
+    <p style="font-size:12px;color:rgba(212,160,23,.9);line-height:1.6;margin:0"><strong>Recuerda:</strong> todos los datos ingresados deben ser correctos y verificables. La información falsa o incompleta puede resultar en la descalificación del equipo. El código generado se usará para registrar y aprobar jugadores.</p>
+  </div>
+
   <div class="reg-stepper">
     <div class="reg-step active" id="rTab0"><span class="reg-step-num">1</span>Datos del Club</div>
     <div class="reg-step" id="rTab1"><span class="reg-step-num">2</span>Confirmación</div>
   </div>
+
   <div id="rSuccess" style="display:none" class="reg-success">
     <span class="material-symbols-outlined reg-success-icon" style="font-variation-settings:'FILL' 1">check_circle</span>
     <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;letter-spacing:1px;color:#fff;margin:0 0 10px">¡Registro Exitoso!</h2>
-    <p style="font-size:14px;color:var(--text3);max-width:38ch;margin:0 auto 4px">Tu equipo <b id="rSuccessTeam" style="color:#fff"></b> quedó inscrito en la LSMI.</p>
-    <p style="font-size:13px;color:var(--text3);max-width:38ch;margin:0 auto">Revisa tu correo — te enviamos el código de equipo.</p>
+    <p style="font-size:14px;color:var(--text3);max-width:38ch;margin:0 auto 4px">Tu equipo <b id="rSuccessTeam" style="color:#fff"></b> quedó inscrito en la LSMI 2027.</p>
+    <p style="font-size:13px;color:var(--text3);max-width:40ch;margin:0 auto 20px">Revisa tu correo — te enviamos el código de equipo. <strong style="color:var(--gold)">Guárdalo</strong>: lo necesitarás para registrar y aprobar jugadores.</p>
     <div class="reg-code-box">
-      <div style="font-size:12px;color:var(--text3);margin-bottom:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px">CÓDIGO DE EQUIPO</div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px">CÓDIGO DE EQUIPO · LSMI 2027</div>
       <div class="reg-code-val" id="rSuccessCode">——</div>
     </div>
+    <p style="font-size:11px;color:var(--text4);margin-top:12px">Este código es intransferible y se usará para validar jugadores en la liga.</p>
   </div>
+
   <div id="rWizard">
     <!-- PASO 1 -->
     <div class="reg-panel active" id="rPanel0">
@@ -1621,6 +1631,10 @@ function renderRegistroView(){
             <input class="reg-input" id="rCity" type="text" placeholder="Ej. San Miguel de Ibarra">
           </div>
           <div class="reg-field">
+            <label class="reg-label">Fecha de fundación <span class="req">*</span></label>
+            <input class="reg-input" id="rFundacion" type="date" required>
+          </div>
+          <div class="reg-field">
             <label class="reg-label">Nombre del DT <span class="req">*</span></label>
             <input class="reg-input" id="rDT" type="text" required>
           </div>
@@ -1636,9 +1650,17 @@ function renderRegistroView(){
             <label class="reg-label">Teléfono de contacto <span class="req">*</span></label>
             <input class="reg-input" id="rPhone" type="tel" placeholder="09XXXXXXXX" inputmode="numeric" maxlength="10">
           </div>
-          <div class="reg-field">
+          <div class="reg-field full">
             <label class="reg-label">Correo electrónico <span class="req">*</span></label>
             <input class="reg-input" id="rEmail" type="email" placeholder="Correo para recibir el código">
+          </div>
+          <div class="reg-field full">
+            <label class="reg-label">Reseña histórica del club</label>
+            <textarea class="reg-input" id="rResena" rows="4" placeholder="Cuéntanos la historia, origen y trayectoria de tu club..." style="resize:vertical;min-height:90px"></textarea>
+          </div>
+          <div class="reg-field full">
+            <label class="reg-label">Palmarés / Títulos obtenidos</label>
+            <textarea class="reg-input" id="rPalmares" rows="3" placeholder="Ej. Campeón Liga Ibarra 2022, Subcampeón Copa Norte 2023..." style="resize:vertical;min-height:70px"></textarea>
           </div>
           <div class="reg-field full">
             <label class="reg-label">Logo del equipo</label>
@@ -1657,15 +1679,36 @@ function renderRegistroView(){
         <button class="reg-btn-red" onclick="regGoStep1()">Siguiente: Confirmar →</button>
       </div>
     </div>
+
     <!-- PASO 2 -->
     <div class="reg-panel" id="rPanel1">
       <div class="reg-card">
-        <p style="font-size:13px;font-weight:700;color:#fff;margin:0 0 16px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase">Resumen de inscripción</p>
+        <p style="font-size:13px;font-weight:700;color:#fff;margin:0 0 16px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase">Resumen de inscripción · 2027</p>
         <div class="reg-summary-line"><span>Equipo</span><span id="rSTeam">—</span></div>
         <div class="reg-summary-line"><span>División</span><span id="rSDiv">—</span></div>
+        <div class="reg-summary-line"><span>Fundación</span><span id="rSFundacion">—</span></div>
         <div class="reg-summary-line"><span>DT</span><span id="rSDT">—</span></div>
         <div class="reg-summary-line"><span>Teléfono</span><span id="rSPhone">—</span></div>
         <div class="reg-summary-line"><span>Correo</span><span id="rSEmail">—</span></div>
+
+        <!-- Descarga formato nómina -->
+        <div style="margin:20px 0 0;padding:16px;background:var(--surf2);border:1px solid var(--border);border-radius:10px">
+          <p style="font-size:12px;font-weight:700;color:var(--text2);margin:0 0 10px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase">📋 Formato de Nómina</p>
+          <p style="font-size:12px;color:var(--text3);margin:0 0 12px;line-height:1.5">Descarga el formato oficial para registrar los jugadores de tu equipo. Debes completarlo y presentarlo a la Comisión Técnica con tu código de equipo.</p>
+          <button class="reg-btn-ghost" onclick="descargarNomina()" style="display:flex;align-items:center;gap:8px;font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:12px">
+            <span class="material-symbols-outlined" style="font-size:17px">download</span>
+            Descargar Formato Nómina (.xlsx)
+          </button>
+        </div>
+
+        <!-- Términos y condiciones -->
+        <div style="margin:20px 0 0;display:flex;align-items:flex-start;gap:12px">
+          <input type="checkbox" id="rTerminos" style="width:18px;height:18px;accent-color:var(--red);flex-shrink:0;margin-top:2px;cursor:pointer">
+          <label for="rTerminos" style="font-size:12px;color:var(--text3);line-height:1.6;cursor:pointer">
+            Acepto los <span style="color:var(--red);text-decoration:underline;cursor:pointer" onclick="document.getElementById('rTerminosModal').style.display='flex'">Términos y Condiciones</span> de inscripción de la Liga San Miguel de Ibarra 2027. Declaro que todos los datos son verídicos y verificables.
+          </label>
+        </div>
+
         <div class="reg-err" id="rErr1"></div>
       </div>
       <div class="reg-nav">
@@ -1673,6 +1716,21 @@ function renderRegistroView(){
         <button class="reg-btn-red" id="rSubmitBtn" onclick="regEnviar()">Enviar inscripción</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- Modal términos -->
+<div id="rTerminosModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;align-items:center;justify-content:center;padding:16px">
+  <div style="background:var(--surf);border:1px solid var(--border2);border-radius:16px;max-width:500px;width:100%;max-height:80vh;overflow-y:auto;padding:24px">
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#fff;margin:0 0 16px">Términos y Condiciones · LSMI 2027</h3>
+    <div style="font-size:13px;color:var(--text3);line-height:1.7">
+      <p style="margin:0 0 10px"><strong style="color:var(--text2)">1. Veracidad de datos.</strong> El club declara que toda la información proporcionada en este formulario es verídica. Datos falsos resultan en descalificación inmediata.</p>
+      <p style="margin:0 0 10px"><strong style="color:var(--text2)">2. Código de equipo.</strong> El código generado es único e intransferible. Se utilizará para validar la nómina de jugadores. Su cesión a terceros invalida el registro.</p>
+      <p style="margin:0 0 10px"><strong style="color:var(--text2)">3. Nómina de jugadores.</strong> El club debe presentar el formato de nómina completo y firmado antes de la fecha límite establecida por la Comisión Técnica.</p>
+      <p style="margin:0 0 10px"><strong style="color:var(--text2)">4. Reglamento.</strong> El club acepta cumplir el reglamento vigente de la Liga San Miguel de Ibarra para la temporada 2027.</p>
+      <p style="margin:0 0 10px"><strong style="color:var(--text2)">5. Pago de inscripción.</strong> El registro en este formulario no garantiza la inscripción definitiva hasta completar el proceso de pago y validación ante la Comisión Técnica.</p>
+    </div>
+    <button class="reg-btn-red" onclick="document.getElementById('rTerminosModal').style.display='none';document.getElementById('rTerminos').checked=true" style="margin-top:20px;width:100%">Acepto — Cerrar</button>
   </div>
 </div>`;
   window.scrollTo({top:0,behavior:'smooth'});
@@ -1690,6 +1748,7 @@ function regGoPanel(n){
 function regGoStep1(){
   const team=document.getElementById('rTeam').value.trim();
   const div=document.getElementById('rDiv').value;
+  const fundacion=document.getElementById('rFundacion').value;
   const dt=document.getElementById('rDT').value.trim();
   const cedula=document.getElementById('rCedula').value.trim();
   const phone=document.getElementById('rPhone').value.trim();
@@ -1698,16 +1757,35 @@ function regGoStep1(){
   err.style.display='none';
   if(!team){err.textContent='El nombre del equipo es obligatorio.';err.style.display='block';return;}
   if(!div){err.textContent='Selecciona una división.';err.style.display='block';return;}
+  if(!fundacion){err.textContent='La fecha de fundación es obligatoria.';err.style.display='block';return;}
   if(!dt){err.textContent='El nombre del DT es obligatorio.';err.style.display='block';return;}
   if(!/^\d{10}$/.test(cedula)){err.textContent='La cédula del DT debe tener 10 dígitos.';err.style.display='block';return;}
   if(!/^09\d{8}$/.test(phone)){err.textContent='El teléfono debe tener 10 dígitos y empezar con 09.';err.style.display='block';return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Ingresa un correo electrónico válido.';err.style.display='block';return;}
   document.getElementById('rSTeam').textContent=team;
   document.getElementById('rSDiv').textContent=div;
+  document.getElementById('rSFundacion').textContent=fundacion;
   document.getElementById('rSDT').textContent=dt;
   document.getElementById('rSPhone').textContent=phone;
   document.getElementById('rSEmail').textContent=email;
   regGoPanel(1);
+}
+
+function descargarNomina(){
+  // Genera un CSV que Excel abre como xlsx (formato básico de nómina)
+  const equipo=document.getElementById('rTeam').value.trim()||'MI_EQUIPO';
+  const division=document.getElementById('rDiv').value||'DIVISION';
+  const headers=['N°','Apellidos','Nombres','Cédula','Fecha Nacimiento','Posición','Número Camiseta','Teléfono','Observaciones'];
+  const rows=Array.from({length:25},(_,i)=>[(i+1),'','','','','','','','']);
+  let csv='FORMATO NÓMINA DE JUGADORES - LSMI 2027\n';
+  csv+=`Club: ${equipo}\nDivisión: ${division}\n\n`;
+  csv+=headers.join(',')+'\n';
+  rows.forEach(r=>csv+=r.join(',')+'\n');
+  const blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`NOMINA_${equipo.replace(/\s+/g,'_')}_LSMI2027.csv`;
+  a.click();
 }
 
 function regPreviewLogo(input){
@@ -1739,6 +1817,10 @@ async function regEnviar(){
   const btn=document.getElementById('rSubmitBtn');
   const err=document.getElementById('rErr1');
   err.style.display='none';
+  if(!document.getElementById('rTerminos').checked){
+    err.textContent='Debes aceptar los Términos y Condiciones para continuar.';
+    err.style.display='block';return;
+  }
   btn.disabled=true;btn.textContent='Enviando...';
   let logoB64='';
   const logoFile=document.getElementById('rLogoInput').files[0];
@@ -1750,11 +1832,14 @@ async function regEnviar(){
     nombreClub:document.getElementById('rTeam').value.trim(),
     division:document.getElementById('rDiv').value,
     ciudad:document.getElementById('rCity').value.trim(),
+    fechaFundacion:document.getElementById('rFundacion').value,
     nombreDT:document.getElementById('rDT').value.trim(),
     cedulaDT:document.getElementById('rCedula').value.trim(),
     delegado:document.getElementById('rDelegado').value.trim(),
     telefono:document.getElementById('rPhone').value.trim(),
     email:document.getElementById('rEmail').value.trim(),
+    resena:document.getElementById('rResena').value.trim(),
+    palmares:document.getElementById('rPalmares').value.trim(),
     logo:logoB64
   };
   try{
