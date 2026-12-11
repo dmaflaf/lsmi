@@ -1854,21 +1854,30 @@ async function regEnviar(){
     palmares:document.getElementById('rPalmares').value.trim(),
     logo:logoB64
   };
-  try{
-    const res=await fetch(LSMI_REG_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
-    const result=JSON.parse(await res.text());
-    if(!result.ok)throw new Error(result.message||'Error al registrar.');
-    document.getElementById('rWizard').style.display='none';
-    document.getElementById('rSuccessTeam').textContent=payload.nombreClub;
-    document.getElementById('rSuccessCode').textContent=result.codigoEquipo||'—';
-    document.getElementById('rSuccess').style.display='block';
-    window.scrollTo({top:0,behavior:'smooth'});
-  }catch(e){
-    err.textContent='No se pudo completar el registro: '+e.message;
-    err.style.display='block';
-    btn.disabled=false;btn.textContent='Enviar inscripción';
+  const bodyStr=JSON.stringify(payload);
+  const fetchOpts={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:bodyStr};
+  async function intentarEnvio(intentos){
+    try{
+      const res=await fetch(LSMI_REG_URL,fetchOpts);
+      const result=JSON.parse(await res.text());
+      if(!result.ok)throw new Error(result.message||'Error al registrar.');
+      document.getElementById('rWizard').style.display='none';
+      document.getElementById('rSuccessTeam').textContent=payload.nombreClub;
+      document.getElementById('rSuccessCode').textContent=result.codigoEquipo||'—';
+      document.getElementById('rSuccess').style.display='block';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }catch(e){
+      if(intentos>0){
+        btn.textContent='Reintentando...';
+        await new Promise(r=>setTimeout(r,3000));
+        return intentarEnvio(intentos-1);
+      }
+      err.textContent='No se pudo completar el registro: '+e.message;
+      err.style.display='block';
+      btn.disabled=false;btn.textContent='Enviar inscripción';
+    }
   }
-}
+  intentarEnvio(2);
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </body>
