@@ -1833,9 +1833,10 @@ async function regEnviar(){
     err.textContent='Debes aceptar los Términos y Condiciones para continuar.';
     err.style.display='block';return;
   }
-  btn.disabled=true;btn.textContent='Enviando...';
-  let logoB64='';
   const logoFile=document.getElementById('rLogoInput').files[0];
+  if(!logoFile){err.textContent='Debes subir el escudo o logo del club para continuar.';err.style.display='block';return;}
+  btn.disabled=true;btn.textContent='Cargando...';
+  let logoB64='';
   if(logoFile){
     const raw=await new Promise(r=>{const rd=new FileReader();rd.onload=()=>r(rd.result);rd.readAsDataURL(logoFile);});
     logoB64=await regResizeImg(raw,900,0.8);
@@ -1868,7 +1869,7 @@ async function regEnviar(){
       window.scrollTo({top:0,behavior:'smooth'});
     }catch(e){
       if(intentos>0){
-        btn.textContent='Reintentando...';
+        btn.textContent='Cargando...';
         await new Promise(r=>setTimeout(r,3000));
         return intentarEnvio(intentos-1);
       }
