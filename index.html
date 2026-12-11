@@ -321,6 +321,45 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
   .sub-nav{display:none}
   body.division-activa .bottom-nav{display:flex}
 }
+
+/* ===== REGISTRO CLUB ===== */
+.reg-wrap{max-width:680px;margin:0 auto;padding:28px 16px 100px}
+.reg-title{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#fff;margin:0 0 4px}
+.reg-sub{font-size:13px;color:var(--text3);margin:0 0 28px}
+.reg-stepper{display:flex;gap:0;margin-bottom:32px;border-bottom:1px solid var(--border)}
+.reg-step{flex:1;padding:0 0 14px;border-bottom:2px solid transparent;color:var(--text3);cursor:default;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.reg-step.active{color:#fff;border-bottom-color:var(--red)}
+.reg-step.done{color:var(--text3);border-bottom-color:transparent}
+.reg-step-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;font-size:11px;margin-right:7px;font-weight:900}
+.reg-step.active .reg-step-num{background:var(--red);color:#fff;border-color:var(--red)}
+.reg-panel{display:none}
+.reg-panel.active{display:block}
+.reg-card{background:var(--surf);border:1px solid var(--border);border-radius:12px;padding:24px}
+.reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.reg-field{display:flex;flex-direction:column;gap:6px}
+.reg-field.full{grid-column:1/-1}
+.reg-label{font-size:12px;color:var(--text3);font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.reg-label .req{color:var(--red)}
+.reg-input,.reg-select{background:#0d1117;border:1px solid var(--border);border-radius:6px;padding:11px 12px;color:#fff;font-family:inherit;font-size:14px;width:100%}
+.reg-input:focus,.reg-select:focus{outline:2px solid var(--red);outline-offset:2px;border-color:transparent}
+.reg-input::placeholder{color:#4a5568}
+.reg-select option{background:#1a1f2e}
+.reg-file-btn{display:flex;align-items:center;gap:10px;background:#0d1117;border:1px dashed var(--border);border-radius:6px;padding:10px 12px;font-size:13px;color:var(--text3);cursor:pointer;position:relative;width:100%}
+.reg-file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.reg-file-name{color:#fff}
+.reg-logo-preview{display:none;max-width:100px;margin-top:10px;border-radius:6px;border:1px solid var(--border)}
+.reg-nav{display:flex;justify-content:space-between;margin-top:22px}
+.reg-btn-ghost{background:none;border:1px solid var(--border);color:var(--text3);padding:11px 20px;border-radius:6px;font-size:13px;cursor:pointer;font-family:inherit}
+.reg-btn-red{background:var(--red);color:#fff;border:none;padding:11px 24px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.reg-btn-red:disabled{opacity:.5;cursor:not-allowed}
+.reg-err{font-size:13px;margin-top:14px;padding:11px 13px;border-radius:6px;display:none;background:rgba(200,16,46,.12);color:#ff6b7a;border:1px solid rgba(200,16,46,.35)}
+.reg-summary-line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+.reg-summary-line span:first-child{color:var(--text3)}
+.reg-success{text-align:center;padding:48px 20px}
+.reg-success-icon{font-size:48px;color:var(--red);font-variation-settings:'FILL' 1;margin-bottom:16px}
+.reg-code-box{margin:20px auto;display:inline-block;background:#0d1117;border:1px dashed var(--red);border-radius:8px;padding:16px 24px}
+.reg-code-val{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:28px;letter-spacing:.12em;color:var(--red)}
+@media(max-width:600px){.reg-grid{grid-template-columns:1fr}.reg-stepper{flex-direction:column;gap:8px;border-bottom:none}.reg-step{border-bottom:none;border-left:2px solid transparent;padding:0 0 0 12px}.reg-step.active{border-left-color:var(--red);border-bottom-color:transparent}}
 </style>
 </head>
 <body>
@@ -340,6 +379,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
     <button class="nav-btn" onclick="switchView(this,'2da División')"><span class="material-symbols-outlined">workspace_premium</span>2da División</button>
     <button class="nav-btn" onclick="switchView(this,'3era División 1')"><span class="material-symbols-outlined">star</span>3era Div 1</button>
     <button class="nav-btn" onclick="switchView(this,'3era División 2')"><span class="material-symbols-outlined">star_half</span>3era Div 2</button>
+    <button class="nav-btn" onclick="switchView(this,'registro')"><span class="material-symbols-outlined">app_registration</span>Registra tu Club</button>
   </div>
 </nav>
 
@@ -349,6 +389,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
   <div id="view-2da División" class="view"></div>
   <div id="view-3era División 1" class="view"></div>
   <div id="view-3era División 2" class="view"></div>
+  <div id="view-registro" class="view"></div>
 </main>
 
 <!-- SHARE MODAL -->
@@ -454,7 +495,11 @@ function switchView(btn,id){
   document.getElementById('view-'+id).classList.add('active');
   curDiv=id;
   document.title = id==='global' ? 'LSMI · Estadísticas Oficiales 2026' : id+' · LSMI';
-  document.body.classList.toggle('division-activa', id!=='global');
+  document.body.classList.toggle('division-activa', id!=='global'&&id!=='registro');
+  if(id==='registro'){
+    renderRegistroView();
+    return;
+  }
   if(id!=='global'){
     const activeSub=subState[id]||'pos';
     document.querySelectorAll('#bottomNav .bnav-item').forEach(b=>b.classList.toggle('active',b.dataset.sub===activeSub));
@@ -1424,6 +1469,206 @@ function compartirWhatsApp(){
   const div=document.getElementById('scDiv').textContent;
   const txt=encodeURIComponent('⚽ *'+equipo+'* — '+div+'\n📊 Estadísticas LSMI: lsmi.com.ec');
   window.open('https://wa.me/?text='+txt,'_blank');
+}
+
+/* ===== REGISTRO CLUB ===== */
+const LSMI_REG_URL='https://script.google.com/macros/s/AKfycby_tyKOKY-Ux7yxjk9oV7n1ktJX0bExONg4cJBRbtJSd-1UyA7_psRVtsd1f1H9K55u/exec';
+
+function renderRegistroView(){
+  const el=document.getElementById('view-registro');
+  if(el.dataset.ready==='1'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  el.dataset.ready='1';
+  el.innerHTML=`
+<div class="reg-wrap">
+  <p class="reg-title">Registra tu Club</p>
+  <p class="reg-sub">Inscribe a tu equipo en la Liga San Miguel de Ibarra 2026. Recibirás un código único en tu correo.</p>
+  <div class="reg-stepper">
+    <div class="reg-step active" id="rTab0"><span class="reg-step-num">1</span>Datos del Club</div>
+    <div class="reg-step" id="rTab1"><span class="reg-step-num">2</span>Confirmación</div>
+  </div>
+  <div id="rSuccess" style="display:none" class="reg-success">
+    <span class="material-symbols-outlined reg-success-icon" style="font-variation-settings:'FILL' 1">check_circle</span>
+    <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;letter-spacing:1px;color:#fff;margin:0 0 10px">¡Registro Exitoso!</h2>
+    <p style="font-size:14px;color:var(--text3);max-width:38ch;margin:0 auto 4px">Tu equipo <b id="rSuccessTeam" style="color:#fff"></b> quedó inscrito en la LSMI.</p>
+    <p style="font-size:13px;color:var(--text3);max-width:38ch;margin:0 auto">Revisa tu correo — te enviamos el código de equipo.</p>
+    <div class="reg-code-box">
+      <div style="font-size:12px;color:var(--text3);margin-bottom:4px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px">CÓDIGO DE EQUIPO</div>
+      <div class="reg-code-val" id="rSuccessCode">——</div>
+    </div>
+  </div>
+  <div id="rWizard">
+    <!-- PASO 1 -->
+    <div class="reg-panel active" id="rPanel0">
+      <div class="reg-card">
+        <div class="reg-grid">
+          <div class="reg-field full">
+            <label class="reg-label">Nombre del equipo <span class="req">*</span></label>
+            <input class="reg-input" id="rTeam" type="text" placeholder="Ej. Deportivo Norte" required>
+          </div>
+          <div class="reg-field">
+            <label class="reg-label">División <span class="req">*</span></label>
+            <select class="reg-select" id="rDiv" required>
+              <option value="">— Seleccionar —</option>
+              <option value="1era División - A">1era División — A</option>
+              <option value="2da División - B">2da División — B</option>
+              <option value="3era División - C">3era División — C</option>
+            </select>
+          </div>
+          <div class="reg-field">
+            <label class="reg-label">Ciudad / sector</label>
+            <input class="reg-input" id="rCity" type="text" placeholder="Ej. San Miguel de Ibarra">
+          </div>
+          <div class="reg-field">
+            <label class="reg-label">Nombre del DT <span class="req">*</span></label>
+            <input class="reg-input" id="rDT" type="text" required>
+          </div>
+          <div class="reg-field">
+            <label class="reg-label">Cédula del DT <span class="req">*</span></label>
+            <input class="reg-input" id="rCedula" type="text" placeholder="10 dígitos" inputmode="numeric" maxlength="10">
+          </div>
+          <div class="reg-field">
+            <label class="reg-label">Delegado de Reuniones</label>
+            <input class="reg-input" id="rDelegado" type="text">
+          </div>
+          <div class="reg-field">
+            <label class="reg-label">Teléfono de contacto <span class="req">*</span></label>
+            <input class="reg-input" id="rPhone" type="tel" placeholder="09XXXXXXXX" inputmode="numeric" maxlength="10">
+          </div>
+          <div class="reg-field">
+            <label class="reg-label">Correo electrónico <span class="req">*</span></label>
+            <input class="reg-input" id="rEmail" type="email" placeholder="Correo para recibir el código">
+          </div>
+          <div class="reg-field full">
+            <label class="reg-label">Logo del equipo</label>
+            <div class="reg-file-btn">
+              <span class="material-symbols-outlined" style="font-size:18px">attach_file</span>
+              <span class="reg-file-name" id="rLogoName">Subir archivo (PNG/JPG)</span>
+              <input type="file" id="rLogoInput" accept="image/*" onchange="regPreviewLogo(this)">
+            </div>
+            <img id="rLogoPreview" class="reg-logo-preview" alt="Logo">
+          </div>
+        </div>
+        <div class="reg-err" id="rErr0"></div>
+      </div>
+      <div class="reg-nav">
+        <span></span>
+        <button class="reg-btn-red" onclick="regGoStep1()">Siguiente: Confirmar →</button>
+      </div>
+    </div>
+    <!-- PASO 2 -->
+    <div class="reg-panel" id="rPanel1">
+      <div class="reg-card">
+        <p style="font-size:13px;font-weight:700;color:#fff;margin:0 0 16px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase">Resumen de inscripción</p>
+        <div class="reg-summary-line"><span>Equipo</span><span id="rSTeam">—</span></div>
+        <div class="reg-summary-line"><span>División</span><span id="rSDiv">—</span></div>
+        <div class="reg-summary-line"><span>DT</span><span id="rSDT">—</span></div>
+        <div class="reg-summary-line"><span>Teléfono</span><span id="rSPhone">—</span></div>
+        <div class="reg-summary-line"><span>Correo</span><span id="rSEmail">—</span></div>
+        <div class="reg-err" id="rErr1"></div>
+      </div>
+      <div class="reg-nav">
+        <button class="reg-btn-ghost" onclick="regGoPanel(0)">← Atrás</button>
+        <button class="reg-btn-red" id="rSubmitBtn" onclick="regEnviar()">Enviar inscripción</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function regGoPanel(n){
+  document.querySelectorAll('.reg-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('rPanel'+n).classList.add('active');
+  document.querySelectorAll('.reg-step').forEach((t,i)=>{
+    t.classList.toggle('active',i===n);
+    t.classList.toggle('done',i<n);
+  });
+}
+
+function regGoStep1(){
+  const team=document.getElementById('rTeam').value.trim();
+  const div=document.getElementById('rDiv').value;
+  const dt=document.getElementById('rDT').value.trim();
+  const cedula=document.getElementById('rCedula').value.trim();
+  const phone=document.getElementById('rPhone').value.trim();
+  const email=document.getElementById('rEmail').value.trim();
+  const err=document.getElementById('rErr0');
+  err.style.display='none';
+  if(!team){err.textContent='El nombre del equipo es obligatorio.';err.style.display='block';return;}
+  if(!div){err.textContent='Selecciona una división.';err.style.display='block';return;}
+  if(!dt){err.textContent='El nombre del DT es obligatorio.';err.style.display='block';return;}
+  if(!/^\d{10}$/.test(cedula)){err.textContent='La cédula del DT debe tener 10 dígitos.';err.style.display='block';return;}
+  if(!/^09\d{8}$/.test(phone)){err.textContent='El teléfono debe tener 10 dígitos y empezar con 09.';err.style.display='block';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Ingresa un correo electrónico válido.';err.style.display='block';return;}
+  document.getElementById('rSTeam').textContent=team;
+  document.getElementById('rSDiv').textContent=div;
+  document.getElementById('rSDT').textContent=dt;
+  document.getElementById('rSPhone').textContent=phone;
+  document.getElementById('rSEmail').textContent=email;
+  regGoPanel(1);
+}
+
+function regPreviewLogo(input){
+  const name=document.getElementById('rLogoName');
+  const preview=document.getElementById('rLogoPreview');
+  if(!input.files.length){name.textContent='Subir archivo (PNG/JPG)';preview.style.display='none';return;}
+  name.textContent=input.files[0].name;
+  const reader=new FileReader();
+  reader.onload=()=>{preview.src=reader.result;preview.style.display='block';};
+  reader.readAsDataURL(input.files[0]);
+}
+
+function regResizeImg(dataUrl,maxDim,q){
+  return new Promise(res=>{
+    const img=new Image();
+    img.onload=()=>{
+      let{width:w,height:h}=img;
+      if(w>h&&w>maxDim){h=Math.round(h*maxDim/w);w=maxDim;}
+      else if(h>=w&&h>maxDim){w=Math.round(w*maxDim/h);h=maxDim;}
+      const c=document.createElement('canvas');c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      res(c.toDataURL('image/jpeg',q));
+    };
+    img.src=dataUrl;
+  });
+}
+
+async function regEnviar(){
+  const btn=document.getElementById('rSubmitBtn');
+  const err=document.getElementById('rErr1');
+  err.style.display='none';
+  btn.disabled=true;btn.textContent='Enviando...';
+  let logoB64='';
+  const logoFile=document.getElementById('rLogoInput').files[0];
+  if(logoFile){
+    const raw=await new Promise(r=>{const rd=new FileReader();rd.onload=()=>r(rd.result);rd.readAsDataURL(logoFile);});
+    logoB64=await regResizeImg(raw,900,0.8);
+  }
+  const payload={
+    nombreClub:document.getElementById('rTeam').value.trim(),
+    division:document.getElementById('rDiv').value,
+    ciudad:document.getElementById('rCity').value.trim(),
+    nombreDT:document.getElementById('rDT').value.trim(),
+    cedulaDT:document.getElementById('rCedula').value.trim(),
+    delegado:document.getElementById('rDelegado').value.trim(),
+    telefono:document.getElementById('rPhone').value.trim(),
+    email:document.getElementById('rEmail').value.trim(),
+    logo:logoB64
+  };
+  try{
+    const res=await fetch(LSMI_REG_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+    const result=JSON.parse(await res.text());
+    if(!result.ok)throw new Error(result.message||'Error al registrar.');
+    document.getElementById('rWizard').style.display='none';
+    document.getElementById('rSuccessTeam').textContent=payload.nombreClub;
+    document.getElementById('rSuccessCode').textContent=result.codigoEquipo||'—';
+    document.getElementById('rSuccess').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }catch(e){
+    err.textContent='No se pudo completar el registro: '+e.message;
+    err.style.display='block';
+    btn.disabled=false;btn.textContent='Enviar inscripción';
+  }
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
