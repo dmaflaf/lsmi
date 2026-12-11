@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-07-30T22:27:44.202Z",
+  "updatedAt": "2026-08-14T17:18:29.098Z",
   "catalogs": {
     "horarios": [
       "08h00",
@@ -19,17 +19,29 @@
       "21h00",
       "22h00"
     ],
-    "series": [
-      "A",
-      "B",
-      "C1",
-      "C2"
-    ],
     "escenarios": [
       "Marcelo Sambo Cifuentes",
       "Los Sauces",
       "José Domingo Albuja",
       "Teodoro Gomez"
+    ],
+    "veedores": [
+      "Adriano Monge",
+      "Juan Pablo Oscurio",
+      "Vicente Fernandez",
+      "Samantha Carrera",
+      "Lizbeth Amaya",
+      "Patricio Arciniega",
+      "Cristian Amaya",
+      "Roberto López",
+      "Alfonso Campaña",
+      "Fernando Alarcon"
+    ],
+    "series": [
+      "A",
+      "B",
+      "C1",
+      "C2"
     ],
     "equiposPorSerie": {
       "A": [
@@ -80,7 +92,8 @@
         "San Andres",
         "Scorpion",
         "Union Sporting",
-        "Universitarios"
+        "Universitarios",
+        "German Grijalva"
       ],
       "C2": [
         "Arapaima",
@@ -94,7 +107,8 @@
         "Racing de Avellaneda",
         "Reina de Fatima",
         "San Jose",
-        "Estándar"
+        "Estándar",
+        "Guaracha"
       ]
     },
     "equiposOtros": [],
@@ -143,6 +157,7 @@
       "Scorpion (C1)",
       "Union Sporting (C1)",
       "Universitarios (C1)",
+      "German Grijalva (C1)",
       "Arapaima (C2)",
       "Atl San Miguel (C2)",
       "German Grijalva (C2)",
@@ -154,63 +169,136 @@
       "Racing de Avellaneda (C2)",
       "Reina de Fatima (C2)",
       "San Jose (C2)",
-      "Estándar (C2)"
-    ],
-    "veedores": [
-      "Adriano Monge",
-      "Juan Pablo Oscurio",
-      "Vicente Fernandez",
-      "Samantha Carrera",
-      "Lizbeth Amaya",
-      "Patricio Arciniega",
-      "Cristian Amaya",
-      "Roberto López",
-      "Alfonso Campaña",
-      "Fernando Alarcon"
+      "Estándar (C2)",
+      "Guaracha (C2)"
     ]
   },
   "data": [
     {
-      "fecha": "2026-07-31",
-      "fase": "Ida - Semi",
-      "etapa": "FASE 4",
+      "fecha": "2026-08-14",
+      "fase": "Fecha 3 - II",
+      "etapa": "FASE 2",
       "horarios": "19h00",
-      "serie": "C1",
-      "escenario": "Marcelo Sambo Cifuentes",
-      "local": "Independiente Leal",
-      "visitante": "Guaracha",
-      "veedor": "Samantha Carrera",
+      "serie": "A",
+      "escenario": "Los Sauces",
+      "local": "Avellaneda",
+      "visitante": "Los Ceibos",
+      "veedor": "Adriano Monge",
       "obs": ""
     },
     {
-      "fecha": "2026-07-31",
-      "fase": "Ida - Semi",
-      "etapa": "FASE 4",
+      "fecha": "2026-08-14",
+      "fase": "Fecha 3 - II",
+      "etapa": "FASE 2",
       "horarios": "21h00",
-      "serie": "C1",
-      "escenario": "Marcelo Sambo Cifuentes",
-      "local": "Juventus",
-      "visitante": "Atl Madrid",
-      "veedor": "Samantha Carrera",
+      "serie": "A",
+      "escenario": "Los Sauces",
+      "local": "Vaster",
+      "visitante": "Napoli",
+      "veedor": "Adriano Monge",
       "obs": ""
     },
     {
-      "fecha": "2026-08-01",
-      "fase": "Ida - Semi",
+      "fecha": "2026-08-15",
+      "fase": "Fecha 3 - II",
+      "etapa": "FASE 2",
+      "horarios": "14h00",
+      "serie": "B",
+      "escenario": "Los Sauces",
+      "local": "Inter de Milan",
+      "visitante": "Estrella Juvenil",
+      "veedor": "Vicente Fernandez",
+      "obs": ""
+    },
+    {
+      "fecha": "2026-08-15",
+      "fase": "Fecha 3 - II",
+      "etapa": "FASE 2",
+      "horarios": "16h00",
+      "serie": "B",
+      "escenario": "Los Sauces",
+      "local": "Red Bull",
+      "visitante": "Yuyucocha",
+      "veedor": "Vicente Fernandez",
+      "obs": ""
+    },
+    {
+      "fecha": "2026-08-15",
+      "fase": "Fecha 3 - II",
+      "etapa": "FASE 2",
+      "horarios": "18h00",
+      "serie": "A",
+      "escenario": "Los Sauces",
+      "local": "Fenix",
+      "visitante": "Cordovez",
+      "veedor": "Lizbeth Amaya",
+      "obs": ""
+    },
+    {
+      "fecha": "2026-08-15",
+      "fase": "Fecha 3 - II",
+      "etapa": "FASE 2",
+      "horarios": "20h00",
+      "serie": "A",
+      "escenario": "Los Sauces",
+      "local": "Pradera de los sauces",
+      "visitante": "Chacarita Jr",
+      "veedor": "Lizbeth Amaya",
+      "obs": ""
+    },
+    {
+      "fecha": "2026-08-15",
+      "fase": "Vuelta - Semi",
       "etapa": "FASE 4",
       "horarios": "16h00",
-      "serie": "C2",
+      "serie": "C1",
       "escenario": "Marcelo Sambo Cifuentes",
-      "local": "Libert",
-      "visitante": "Nueva Argentina",
+      "local": "Atl Madrid",
+      "visitante": "German Grijalva",
       "veedor": "Patricio Arciniega",
       "obs": ""
     },
     {
-      "fecha": "2026-08-01",
-      "fase": "Ida - Semi",
+      "fecha": "2026-08-15",
+      "fase": "Vuelta - Semi",
+      "etapa": "FASE 4",
+      "horarios": "18h00",
+      "serie": "B",
+      "escenario": "Marcelo Sambo Cifuentes",
+      "local": "Primavera",
+      "visitante": "CDS",
+      "veedor": "Patricio Arciniega",
+      "obs": ""
+    },
+    {
+      "fecha": "2026-08-15",
+      "fase": "Vuelta - Semi",
       "etapa": "FASE 4",
       "horarios": "20h00",
+      "serie": "B",
+      "escenario": "Marcelo Sambo Cifuentes",
+      "local": "Sporting Jr",
+      "visitante": "Trovadores",
+      "veedor": "Alfonso Campaña",
+      "obs": ""
+    },
+    {
+      "fecha": "2026-08-16",
+      "fase": "Vuelta - Semi",
+      "etapa": "FASE 4",
+      "horarios": "10h00",
+      "serie": "C2",
+      "escenario": "Marcelo Sambo Cifuentes",
+      "local": "Nueva Argentina",
+      "visitante": "Guaracha",
+      "veedor": "Patricio Arciniega",
+      "obs": ""
+    },
+    {
+      "fecha": "2026-08-16",
+      "fase": "Vuelta - Semi",
+      "etapa": "FASE 4",
+      "horarios": "12h00",
       "serie": "A",
       "escenario": "Marcelo Sambo Cifuentes",
       "local": "Sparta",
@@ -219,123 +307,15 @@
       "obs": ""
     },
     {
-      "fecha": "2026-08-01",
-      "fase": "Ida - Semi",
+      "fecha": "2026-08-16",
+      "fase": "Vuelta - Semi",
       "etapa": "FASE 4",
-      "horarios": "18h00",
+      "horarios": "14h00",
       "serie": "A",
       "escenario": "Marcelo Sambo Cifuentes",
-      "local": "Racing",
-      "visitante": "Real Ibarra",
+      "local": "Real Ibarra",
+      "visitante": "Racing",
       "veedor": "Alfonso Campaña",
-      "obs": ""
-    },
-    {
-      "fecha": "2026-08-02",
-      "fase": "Ida - Semi",
-      "etapa": "FASE 4",
-      "horarios": "10h00",
-      "serie": "C2",
-      "escenario": "Marcelo Sambo Cifuentes",
-      "local": "San Jose",
-      "visitante": "German Grijalva",
-      "veedor": "Patricio Arciniega",
-      "obs": ""
-    },
-    {
-      "fecha": "2026-08-02",
-      "fase": "Ida - Semi",
-      "etapa": "FASE 4",
-      "horarios": "12h00",
-      "serie": "B",
-      "escenario": "Marcelo Sambo Cifuentes",
-      "local": "Sporting Jr",
-      "visitante": "Trovadores",
-      "veedor": "Lizbeth Amaya",
-      "obs": ""
-    },
-    {
-      "fecha": "2026-08-02",
-      "fase": "Ida - Semi",
-      "etapa": "FASE 4",
-      "horarios": "14h00",
-      "serie": "B",
-      "escenario": "Marcelo Sambo Cifuentes",
-      "local": "CDS",
-      "visitante": "Primavera",
-      "veedor": "Lizbeth Amaya",
-      "obs": ""
-    },
-    {
-      "fecha": "2026-08-02",
-      "fase": "Liguilla Descenso",
-      "etapa": "FASE 2",
-      "horarios": "10h00",
-      "serie": "A",
-      "escenario": "Los Sauces",
-      "local": "Napoli",
-      "visitante": "Los Ceibos",
-      "veedor": "Adriano Monge",
-      "obs": ""
-    },
-    {
-      "fecha": "2026-08-02",
-      "fase": "Liguilla Descenso",
-      "etapa": "FASE 2",
-      "horarios": "12h00",
-      "serie": "A",
-      "escenario": "Los Sauces",
-      "local": "Pradera de los sauces",
-      "visitante": "Cordovez",
-      "veedor": "Adriano Monge",
-      "obs": ""
-    },
-    {
-      "fecha": "2026-08-02",
-      "fase": "Liguilla Descenso",
-      "etapa": "FASE 2",
-      "horarios": "14h00",
-      "serie": "A",
-      "escenario": "Los Sauces",
-      "local": "Chacarita Jr",
-      "visitante": "Fenix",
-      "veedor": "Roberto López",
-      "obs": ""
-    },
-    {
-      "fecha": "2026-08-02",
-      "fase": "Liguilla Descenso",
-      "etapa": "FASE 2",
-      "horarios": "16h00",
-      "serie": "A",
-      "escenario": "Los Sauces",
-      "local": "Avellaneda",
-      "visitante": "Vaster",
-      "veedor": "Roberto López",
-      "obs": ""
-    },
-    {
-      "fecha": "2026-07-31",
-      "fase": "Liguilla Descenso",
-      "etapa": "FASE 2",
-      "horarios": "19h00",
-      "serie": "B",
-      "escenario": "Los Sauces",
-      "local": "Inter de Milan",
-      "visitante": "Real Pilanqui",
-      "veedor": "Vicente Fernandez",
-      "obs": ""
-    },
-    {
-      "fecha": "2026-07-31",
-      "fase": "Liguilla Descenso",
-      "etapa": "FASE 2",
-      "horarios": "21h00",
-      "serie": "B",
-      "escenario": "Los Sauces",
-      "local": "Athlas Senior",
-      "visitante": "Red Bull",
-      "veedor": "Vicente Fernandez",
       "obs": ""
     }
   ]

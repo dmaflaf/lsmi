@@ -1,0 +1,7 @@
+*.xlsx
+*.backup.*
+__pycache__/
+out.txt
+out2.txt
+.claude/
+Escudos/
