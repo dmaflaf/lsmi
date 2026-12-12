@@ -422,7 +422,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .reg-success{text-align:center;padding:48px 20px}
 .reg-success-icon{font-size:48px;color:var(--red);font-variation-settings:'FILL' 1;margin-bottom:16px}
 .reg-code-box{margin:20px auto;display:inline-block;background:#0d1117;border:1px dashed var(--red);border-radius:8px;padding:16px 24px}
-.reg-code-val{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:28px;letter-spacing:.12em;color:var(--red)}
+.reg-code-val{font-family:'Courier New',Courier,monospace;font-weight:900;font-size:26px;letter-spacing:.18em;color:var(--red)}
 @media(max-width:600px){.reg-grid{grid-template-columns:1fr}.reg-stepper{flex-direction:column;gap:8px;border-bottom:none}.reg-step{border-bottom:none;border-left:2px solid transparent;padding:0 0 0 12px}.reg-step.active{border-left-color:var(--red);border-bottom-color:transparent}}
 </style>
 </head>
@@ -1430,6 +1430,23 @@ function renderTeam(divNombre,equipo){
 
 buildGlobal();
 ['1era División','2da División','3era División 1','3era División 2'].forEach(div=>buildDivPanel(div));
+
+// Hash routing — permite lsmi.com.ec#registro como link directo
+(function(){
+  if(window.location.hash==='#registro'){
+    const btn=document.querySelector('.nav-btn[onclick*="registro"]');
+    if(btn) switchView(btn,'registro');
+  }
+  window.addEventListener('hashchange',function(){
+    if(window.location.hash==='#registro'){
+      const btn=document.querySelector('.nav-btn[onclick*="registro"]');
+      if(btn) switchView(btn,'registro');
+    } else if(window.location.hash===''||window.location.hash==='#home'){
+      const btn=document.querySelector('.nav-btn[onclick*="global"]');
+      if(btn) switchView(btn,'global');
+    }
+  });
+})();
 
 // ---- SHARE FUNCTIONS ----
 const SPONSORS=[];// Agrega sponsors: {nombre:'Empresa',ini:'EM',bg:'#eeedfe',color:'#3c3489'}
