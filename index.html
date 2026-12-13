@@ -1800,11 +1800,34 @@ function regGoStep1(){
   regGoPanel(1);
 }
 
-function descargarNomina(){
-  const a=document.createElement('a');
-  a.href='https://raw.githubusercontent.com/dmaflaf/lsmi/main/plantilla-nomina-lsmi-2027.xlsx';
-  a.download='NOMINA_LSMI_2027.xlsx';
-  a.click();
+async function descargarNomina(){
+  const equipo=document.getElementById('rTeam').value.trim()||'MI_EQUIPO';
+  const division=document.getElementById('rDiv').value||'DIVISION';
+  const btn=document.querySelector('[onclick="descargarNomina()"]');
+  const orig=btn.textContent;
+  btn.textContent='Generando...';btn.disabled=true;
+  try{
+    const resp=await fetch('https://raw.githubusercontent.com/dmaflaf/lsmi/main/plantilla-nomina-lsmi-2027.xlsx');
+    const ab=await resp.arrayBuffer();
+    const wb=XLSX.read(ab,{type:'array'});
+    // Buscar hoja Instrucciones (o primera hoja)
+    const sheetName=wb.SheetNames.find(n=>/instruc/i.test(n))||wb.SheetNames[0];
+    const ws=wb.Sheets[sheetName];
+    // Escribir club y division en celdas B2 y B3
+    ws['B2']={t:'s',v:equipo};
+    ws['B3']={t:'s',v:division};
+    // Ajustar rango si necesario
+    const range=XLSX.utils.decode_range(ws['!ref']||'A1:Z50');
+    if(range.e.r<2)range.e.r=2;
+    if(range.e.c<1)range.e.c=1;
+    ws['!ref']=XLSX.utils.encode_range(range);
+    const nombre='NOMINA_'+equipo.replace(/[^a-zA-Z0-9]/g,'_').toUpperCase()+'_LSMI2027.xlsx';
+    XLSX.writeFile(wb,nombre);
+  }catch(e){
+    alert('Error al generar el archivo. Intenta de nuevo.');
+  }finally{
+    btn.textContent=orig;btn.disabled=false;
+  }
 }
 
 function regPreviewLogo(input){
@@ -1889,5 +1912,6 @@ async function regEnviar(){
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </body>
 </html>
