@@ -1801,19 +1801,9 @@ function regGoStep1(){
 }
 
 function descargarNomina(){
-  // Genera un CSV que Excel abre como xlsx (formato básico de nómina)
-  const equipo=document.getElementById('rTeam').value.trim()||'MI_EQUIPO';
-  const division=document.getElementById('rDiv').value||'DIVISION';
-  const headers=['N°','Apellidos','Nombres','Cédula','Fecha Nacimiento','Posición','Número Camiseta','Teléfono','Observaciones'];
-  const rows=Array.from({length:25},(_,i)=>[(i+1),'','','','','','','','']);
-  let csv='FORMATO NÓMINA DE JUGADORES - LSMI 2027\n';
-  csv+=`Club: ${equipo}\nDivisión: ${division}\n\n`;
-  csv+=headers.join(',')+'\n';
-  rows.forEach(r=>csv+=r.join(',')+'\n');
-  const blob=new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download=`NOMINA_${equipo.replace(/\s+/g,'_')}_LSMI2027.csv`;
+  a.href='https://raw.githubusercontent.com/dmaflaf/lsmi/main/plantilla-nomina-lsmi-2027.xlsx';
+  a.download='NOMINA_LSMI_2027.xlsx';
   a.click();
 }
 
