@@ -1666,6 +1666,7 @@ function renderClubesView(){
       <button class="clubes-fbtn active" onclick="clubesFiltrar('1era División - A',this)">1era División - A</button>
       <button class="clubes-fbtn" onclick="clubesFiltrar('2da División - B',this)">2da División - B</button>
       <button class="clubes-fbtn" onclick="clubesFiltrar('3era División - C',this)">3era División - C</button>
+      <button class="clubes-fbtn" onclick="recargarClubes()" style="margin-left:auto;border-color:var(--border2);font-size:11px">↻ Actualizar</button>
     </div>
     <div class="clubes-grid" id="clubesGrid"><div class="clubes-loading">Cargando clubes...</div></div>`;
   fetch(LSMI_REG_URL+'?action=clubes')
@@ -1682,6 +1683,12 @@ function renderClubesView(){
     .catch(()=>{
       document.getElementById('clubesGrid').innerHTML='<div class="clubes-loading">Error al cargar. Intenta de nuevo.</div>';
     });
+}
+
+function recargarClubes(){
+  clubesCargados=false;
+  clubesData=[];
+  renderClubesView();
 }
 
 function clubesFiltrar(div,btn){
