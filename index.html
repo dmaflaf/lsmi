@@ -456,7 +456,27 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .club-card-status{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#22c55e}
 .status-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}
 .clubes-loading{text-align:center;padding:60px 24px;color:var(--text3);font-family:'Barlow Condensed',sans-serif;font-size:16px;letter-spacing:1px;text-transform:uppercase}
-@media(max-width:600px){.clubes-grid{grid-template-columns:1fr;padding:8px 16px 24px}.clubes-filters{padding:16px 16px 8px}.clubes-stats{flex-wrap:wrap}.clubes-stat{min-width:50%;flex:none}}
+.club-card{cursor:pointer}
+/* Modal club */
+.club-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(6px);animation:fadeIn 200ms var(--ease-out)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.club-modal{background:var(--surf);border:1px solid var(--border2);border-radius:18px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;animation:fadeUp 250ms var(--ease-out)}
+.club-modal-header{display:flex;align-items:center;gap:16px;padding:24px 24px 0}
+.club-modal-logo{width:72px;height:72px;border-radius:12px;background:var(--surf3);border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--text3);flex-shrink:0;overflow:hidden}
+.club-modal-logo img{width:100%;height:100%;object-fit:contain;padding:6px}
+.club-modal-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;line-height:1.1}
+.club-modal-city{font-size:13px;color:var(--text3);margin-top:4px}
+.club-modal-close{margin-left:auto;background:var(--surf2);border:1px solid var(--border);color:var(--text3);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;flex-shrink:0;align-self:flex-start;transition:background 150ms}
+.club-modal-close:hover{background:var(--surf3);color:var(--text)}
+.club-modal-body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:16px}
+.club-modal-section{background:var(--surf2);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.club-modal-section-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.club-modal-section-val{font-size:14px;color:var(--text2);line-height:1.6}
+.club-modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.club-modal-field{background:var(--surf2);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.club-modal-field-label{font-size:10px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.club-modal-field-val{font-size:14px;color:var(--text);font-weight:600}
+@media(max-width:600px){.clubes-grid{grid-template-columns:1fr;padding:8px 16px 24px}.clubes-filters{padding:16px 16px 8px}.clubes-stats{flex-wrap:wrap}.clubes-stat{min-width:50%;flex:none}.club-modal-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1685,7 +1705,8 @@ function renderClubesGrid(){
     const divLabel=c.division.includes('1era')?'🥇 1era División - A':c.division.includes('2da')?'🥈 2da División - B':'🥉 3era División - C';
     const logoHtml=c.logoUrl?`<img src="${c.logoUrl}" alt="${c.nombre}" onerror="this.style.display='none';this.parentNode.textContent='${ini}'">`:`${ini}`;
     const fecha=c.fecha?new Date(c.fecha).toLocaleDateString('es-EC',{day:'2-digit',month:'short',year:'numeric'}):'—';
-    return `<div class="club-card" style="animation:fadeUp 300ms var(--ease-out) ${i*40}ms both">
+    const idx=clubesData.indexOf(c);
+    return `<div class="club-card" style="animation:fadeUp 300ms var(--ease-out) ${i*40}ms both" onclick="abrirClubModal(${idx})">
       <div class="club-card-header">
         <div class="club-logo-box">${logoHtml}</div>
         <div class="club-name-box">
@@ -1696,10 +1717,56 @@ function renderClubesGrid(){
       <div class="club-div-badge ${divClass}">${divLabel}</div>
       <div class="club-card-footer">
         <div class="club-card-date">Inscrito el ${fecha}</div>
-        <div class="club-card-status"><span class="status-dot"></span>Inscrito</div>
+        <div class="club-card-status"><span class="status-dot"></span>Ver perfil →</div>
       </div>
     </div>`;
   }).join('');
+}
+
+function abrirClubModal(idx){
+  const c=clubesData[idx];
+  if(!c)return;
+  const ini=(c.nombre||'').split(' ').map(w=>w[0]).join('').substring(0,3).toUpperCase();
+  const divClass=c.division.includes('1era')?'cdiv-1':c.division.includes('2da')?'cdiv-2':'cdiv-3';
+  const divLabel=c.division.includes('1era')?'🥇 1era División - A':c.division.includes('2da')?'🥈 2da División - B':'🥉 3era División - C';
+  const logoHtml=c.logoUrl?`<img src="${c.logoUrl}" alt="${c.nombre}" onerror="this.style.display='none';this.parentNode.textContent='${ini}'">`:`${ini}`;
+  const fecha=c.fecha?new Date(c.fecha).toLocaleDateString('es-EC',{day:'2-digit',month:'long',year:'numeric'}):'—';
+  const fundacion=c.fundacion?new Date(c.fundacion+'T00:00:00').toLocaleDateString('es-EC',{day:'2-digit',month:'long',year:'numeric'}):'—';
+
+  const overlay=document.createElement('div');
+  overlay.className='club-modal-overlay';
+  overlay.id='clubModal';
+  overlay.onclick=e=>{if(e.target===overlay)cerrarClubModal();};
+  overlay.innerHTML=`
+    <div class="club-modal">
+      <div class="club-modal-header">
+        <div class="club-modal-logo">${logoHtml}</div>
+        <div>
+          <div class="club-modal-title">${c.nombre}</div>
+          <div class="club-modal-city">📍 ${c.ciudad||'—'}</div>
+          <div class="club-div-badge ${divClass}" style="margin-top:8px">${divLabel}</div>
+        </div>
+        <button class="club-modal-close" onclick="cerrarClubModal()">✕</button>
+      </div>
+      <div class="club-modal-body">
+        <div class="club-modal-grid">
+          <div class="club-modal-field"><div class="club-modal-field-label">Fundación</div><div class="club-modal-field-val">${fundacion}</div></div>
+          <div class="club-modal-field"><div class="club-modal-field-label">Fecha inscripción</div><div class="club-modal-field-val">${fecha}</div></div>
+          <div class="club-modal-field"><div class="club-modal-field-label">Director Técnico</div><div class="club-modal-field-val">${c.dt||'—'}</div></div>
+          <div class="club-modal-field"><div class="club-modal-field-label">Delegado reuniones</div><div class="club-modal-field-val">${c.delegado||'—'}</div></div>
+        </div>
+        ${c.resena?`<div class="club-modal-section"><div class="club-modal-section-title">📖 Reseña histórica</div><div class="club-modal-section-val">${c.resena}</div></div>`:''}
+        ${c.palmares?`<div class="club-modal-section"><div class="club-modal-section-title">🏆 Palmarés</div><div class="club-modal-section-val">${c.palmares}</div></div>`:''}
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  document.body.style.overflow='hidden';
+}
+
+function cerrarClubModal(){
+  const m=document.getElementById('clubModal');
+  if(m)m.remove();
+  document.body.style.overflow='';
 }
 // ── FIN CLUBES ──
 
