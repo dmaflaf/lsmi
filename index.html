@@ -424,6 +424,39 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .reg-code-box{margin:20px auto;display:inline-block;background:#0d1117;border:1px dashed var(--red);border-radius:8px;padding:16px 24px}
 .reg-code-val{font-family:'Courier New',Courier,monospace;font-weight:900;font-size:26px;letter-spacing:.18em;color:var(--red)}
 @media(max-width:600px){.reg-grid{grid-template-columns:1fr}.reg-stepper{flex-direction:column;gap:8px;border-bottom:none}.reg-step{border-bottom:none;border-left:2px solid transparent;padding:0 0 0 12px}.reg-step.active{border-left-color:var(--red);border-bottom-color:transparent}}
+/* ── CLUBES 2027 ── */
+.clubes-stats{display:flex;gap:1px;background:var(--border);border-bottom:1px solid var(--border)}
+.clubes-stat{flex:1;background:var(--surf);padding:14px 20px;text-align:center}
+.clubes-stat-num{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;line-height:1}
+.clubes-stat-label{font-size:10px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
+.clubes-stat.total .clubes-stat-num{color:var(--red)}
+.clubes-stat.d1 .clubes-stat-num{color:#f59e0b}
+.clubes-stat.d2 .clubes-stat-num{color:#3b82f6}
+.clubes-stat.d3 .clubes-stat-num{color:#22c55e}
+.clubes-filters{padding:20px 24px 12px;display:flex;gap:8px;flex-wrap:wrap}
+.clubes-fbtn{background:var(--surf2);border:1px solid var(--border);color:var(--text3);font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:7px 14px;border-radius:20px;cursor:pointer;transition:all 150ms var(--ease-out)}
+.clubes-fbtn:hover{border-color:var(--border2);color:var(--text2)}
+.clubes-fbtn.active{background:var(--red-dim);border-color:var(--red);color:var(--red)}
+.clubes-fbtn:active{transform:scale(0.97)}
+.clubes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:8px 24px 32px}
+.club-card{background:var(--surf);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;transition:border-color 200ms var(--ease-out),transform 200ms var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.club-card:hover{border-color:var(--border2);transform:translateY(-2px)}}
+.club-card-header{display:flex;align-items:center;gap:14px}
+.club-logo-box{width:56px;height:56px;border-radius:10px;background:var(--surf3);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;color:var(--text3);flex-shrink:0;overflow:hidden;border:1.5px solid var(--border)}
+.club-logo-box img{width:100%;height:100%;object-fit:contain;padding:4px}
+.club-name-box{flex:1;min-width:0}
+.club-card-name{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.club-card-city{font-size:12px;color:var(--text3);margin-top:3px}
+.club-div-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;width:fit-content}
+.cdiv-1{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);color:#f59e0b}
+.cdiv-2{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);color:#3b82f6}
+.cdiv-3{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);color:#22c55e}
+.club-card-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:12px}
+.club-card-date{font-size:11px;color:var(--text3)}
+.club-card-status{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#22c55e}
+.status-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}
+.clubes-loading{text-align:center;padding:60px 24px;color:var(--text3);font-family:'Barlow Condensed',sans-serif;font-size:16px;letter-spacing:1px;text-transform:uppercase}
+@media(max-width:600px){.clubes-grid{grid-template-columns:1fr;padding:8px 16px 24px}.clubes-filters{padding:16px 16px 8px}.clubes-stats{flex-wrap:wrap}.clubes-stat{min-width:50%;flex:none}}
 </style>
 </head>
 <body>
@@ -439,6 +472,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 <nav class="site-nav">
   <div class="nav-inner">
     <button class="nav-btn active" onclick="switchView(this,'global')"><span class="material-symbols-outlined">home</span>Home</button>
+    <button class="nav-btn" onclick="switchView(this,'clubes')"><span class="material-symbols-outlined">shield</span>Clubes 2027</button>
     <button class="nav-btn" onclick="switchView(this,'registro')"><span class="material-symbols-outlined">app_registration</span>Registra tu Club</button>
   </div>
 </nav>
@@ -449,6 +483,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
   <div id="view-2da División" class="view"></div>
   <div id="view-3era División 1" class="view"></div>
   <div id="view-3era División 2" class="view"></div>
+  <div id="view-clubes" class="view"></div>
   <div id="view-registro" class="view"></div>
 </main>
 
@@ -555,11 +590,9 @@ function switchView(btn,id){
   document.getElementById('view-'+id).classList.add('active');
   curDiv=id;
   document.title = id==='global' ? 'LSMI · Liga San Miguel de Ibarra 2026' : id==='registro' ? 'Registra tu Club · LSMI' : id+' · LSMI';
-  document.body.classList.toggle('division-activa', id!=='global'&&id!=='registro');
-  if(id==='registro'){
-    renderRegistroView();
-    return;
-  }
+  document.body.classList.toggle('division-activa', id!=='global'&&id!=='registro'&&id!=='clubes');
+  if(id==='registro'){renderRegistroView();return;}
+  if(id==='clubes'){renderClubesView();return;}
   if(id!=='global'){
     const activeSub=subState[id]||'pos';
     document.querySelectorAll('#bottomNav .bnav-item').forEach(b=>b.classList.toggle('active',b.dataset.sub===activeSub));
@@ -1592,6 +1625,83 @@ function compartirWhatsApp(){
 
 /* ===== REGISTRO CLUB ===== */
 const LSMI_REG_URL='https://script.google.com/macros/s/AKfycby_tyKOKY-Ux7yxjk9oV7n1ktJX0bExONg4cJBRbtJSd-1UyA7_psRVtsd1f1H9K55u/exec';
+
+// ── CLUBES 2027 ──
+let clubesFiltro='1era División - A';
+let clubesData=[];
+let clubesCargados=false;
+
+function renderClubesView(){
+  const el=document.getElementById('view-clubes');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(clubesCargados){renderClubesGrid();return;}
+  el.innerHTML=`
+    <div class="clubes-stats">
+      <div class="clubes-stat total"><div class="clubes-stat-num" id="cTotal">—</div><div class="clubes-stat-label">Total Clubes</div></div>
+      <div class="clubes-stat d1"><div class="clubes-stat-num" id="cD1">—</div><div class="clubes-stat-label">1era División</div></div>
+      <div class="clubes-stat d2"><div class="clubes-stat-num" id="cD2">—</div><div class="clubes-stat-label">2da División</div></div>
+      <div class="clubes-stat d3"><div class="clubes-stat-num" id="cD3">—</div><div class="clubes-stat-label">3era División</div></div>
+    </div>
+    <div class="clubes-filters">
+      <button class="clubes-fbtn active" onclick="clubesFiltrar('1era División - A',this)">1era División - A</button>
+      <button class="clubes-fbtn" onclick="clubesFiltrar('2da División - B',this)">2da División - B</button>
+      <button class="clubes-fbtn" onclick="clubesFiltrar('3era División - C',this)">3era División - C</button>
+    </div>
+    <div class="clubes-grid" id="clubesGrid"><div class="clubes-loading">Cargando clubes...</div></div>`;
+  fetch(LSMI_REG_URL+'?action=clubes')
+    .then(r=>r.json())
+    .then(data=>{
+      clubesData=data.clubes||[];
+      clubesCargados=true;
+      document.getElementById('cTotal').textContent=clubesData.length;
+      document.getElementById('cD1').textContent=clubesData.filter(c=>c.division.includes('1era')).length;
+      document.getElementById('cD2').textContent=clubesData.filter(c=>c.division.includes('2da')).length;
+      document.getElementById('cD3').textContent=clubesData.filter(c=>c.division.includes('3era')).length;
+      renderClubesGrid();
+    })
+    .catch(()=>{
+      document.getElementById('clubesGrid').innerHTML='<div class="clubes-loading">Error al cargar. Intenta de nuevo.</div>';
+    });
+}
+
+function clubesFiltrar(div,btn){
+  clubesFiltro=div;
+  document.querySelectorAll('.clubes-fbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderClubesGrid();
+}
+
+function renderClubesGrid(){
+  const grid=document.getElementById('clubesGrid');
+  if(!grid)return;
+  const lista=clubesData.filter(c=>c.division===clubesFiltro);
+  if(!lista.length){
+    grid.innerHTML='<div class="clubes-loading" style="grid-column:1/-1">Sin clubes inscritos en esta división aún</div>';
+    return;
+  }
+  grid.innerHTML=lista.map((c,i)=>{
+    const ini=(c.nombre||'').split(' ').map(w=>w[0]).join('').substring(0,3).toUpperCase();
+    const divClass=c.division.includes('1era')?'cdiv-1':c.division.includes('2da')?'cdiv-2':'cdiv-3';
+    const divLabel=c.division.includes('1era')?'🥇 1era División - A':c.division.includes('2da')?'🥈 2da División - B':'🥉 3era División - C';
+    const logoHtml=c.logoUrl?`<img src="${c.logoUrl}" alt="${c.nombre}" onerror="this.style.display='none';this.parentNode.textContent='${ini}'">`:`${ini}`;
+    const fecha=c.fecha?new Date(c.fecha).toLocaleDateString('es-EC',{day:'2-digit',month:'short',year:'numeric'}):'—';
+    return `<div class="club-card" style="animation:fadeUp 300ms var(--ease-out) ${i*40}ms both">
+      <div class="club-card-header">
+        <div class="club-logo-box">${logoHtml}</div>
+        <div class="club-name-box">
+          <div class="club-card-name">${c.nombre}</div>
+          <div class="club-card-city">📍 ${c.ciudad||'—'}</div>
+        </div>
+      </div>
+      <div class="club-div-badge ${divClass}">${divLabel}</div>
+      <div class="club-card-footer">
+        <div class="club-card-date">Inscrito el ${fecha}</div>
+        <div class="club-card-status"><span class="status-dot"></span>Inscrito</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+// ── FIN CLUBES ──
 
 function renderRegistroView(){
   const el=document.getElementById('view-registro');
