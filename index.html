@@ -444,6 +444,11 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .jug-cam-view{position:relative;width:100%;max-width:380px;aspect-ratio:3/4;background:#000;border-radius:12px;overflow:hidden}
 .jug-cam-view video,.jug-cam-view canvas{width:100%;height:100%;object-fit:cover;display:block}
 .jug-cam-view video.mirror{transform:scaleX(-1)}
+.jug-tips{list-style:none;margin:0 0 10px;padding:10px 12px;background:rgba(212,160,23,.08);border:1px solid rgba(212,160,23,.25);border-radius:8px;font-size:12px;line-height:1.55;color:var(--text2)}
+.jug-tips li{padding-left:18px;position:relative;margin:2px 0}
+.jug-tips li::before{content:'✓';position:absolute;left:0;color:var(--gold);font-weight:700}
+.jug-tips li.no::before{content:'✕';color:var(--red)}
+.jug-tips-title{display:block;font-weight:700;color:var(--gold);margin-bottom:4px;font-size:11px;letter-spacing:.5px;text-transform:uppercase}
 .jug-cam-guide{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:2px dashed var(--gold);pointer-events:none}
 .jug-cam-guide.oval{width:60%;height:76%;border-radius:50%}
 .jug-cam-guide.card{width:84%;aspect-ratio:1.586;border-radius:10px}
@@ -2130,13 +2135,29 @@ async function regEnviar(){
 
 /* ===== INSCRIPCIÓN DE JUGADORES ===== */
 const JUG_CAMARAS={
-  selfie:{facing:'user',guide:'oval',title:'Foto selfie carnet',hint:'Ubica tu rostro dentro de la guía, con buena luz y fondo claro.',mirror:true},
-  cedulaFrente:{facing:'environment',guide:'card',title:'Cédula — frente',hint:'Encuadra la cédula completa dentro de la guía.',mirror:false},
-  cedulaReverso:{facing:'environment',guide:'card',title:'Cédula — reverso',hint:'Encuadra la cédula completa dentro de la guía.',mirror:false}
+  selfie:{facing:'user',guide:'oval',title:'Foto selfie carnet',hint:'Rostro dentro de la guía, de frente, fondo blanco y buena luz. Sin gafas, gorra ni aretes.',mirror:true},
+  cedulaFrente:{facing:'environment',guide:'card',title:'Cédula — frente',hint:'Cédula completa dentro de la guía, sin sombras ni reflejos, con texto legible.',mirror:false},
+  cedulaReverso:{facing:'environment',guide:'card',title:'Cédula — reverso',hint:'Cédula completa dentro de la guía, sin sombras ni reflejos, con texto legible.',mirror:false}
 };
 let jugFotos={};
 let jugStream=null;
 let jugCamTarget=null;
+
+// Cédula ecuatoriana: provincia 01-24 o 30, 3er dígito < 6, verificador módulo 10 (coeficientes 2,1,2,1,2,1,2,1,2)
+function cedulaEcValida(c){
+  c=String(c||'').trim();
+  if(!/^\d{10}$/.test(c)) return false;
+  const prov=+c.slice(0,2);
+  if(!((prov>=1&&prov<=24)||prov===30)) return false;
+  if(+c[2]>5) return false;
+  let suma=0;
+  for(let i=0;i<9;i++){
+    let p=+c[i]*(i%2===0?2:1);
+    if(p>9) p-=9;
+    suma+=p;
+  }
+  return (10-suma%10)%10===+c[9];
+}
 
 function escHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
@@ -2231,8 +2252,18 @@ function renderJugadoresView(){
 
       <div class="jug-section">Fotos</div>
       <div class="reg-grid">
-        ${jugCampoFoto('selfie','Foto selfie carnet','photo_camera','Con luz clara, de frente y con fondo de pared blanco o similar.')}
-        ${jugCampoFoto('cedulaFrente','Foto de cédula — frente','badge','')}
+        ${jugCampoFoto('selfie','Foto selfie carnet','photo_camera',`<ul class="jug-tips"><span class="jug-tips-title">Cómo debe ser tu foto</span>
+          <li>De frente, con el rostro completo <strong>dentro de la guía amarilla</strong>.</li>
+          <li>Fondo de <strong>pared blanca</strong> o de color claro y liso.</li>
+          <li>Con <strong>luz natural</strong>, de preferencia de día, sin sombras en la cara.</li>
+          <li class="no">Sin gafas, sin gorra ni sombrero.</li>
+          <li class="no">Sin aretes, cadenas ni otros accesorios.</li>
+          <li class="no">Sin filtros, sin otras personas en la foto.</li></ul>`)}
+        ${jugCampoFoto('cedulaFrente','Foto de cédula — frente','badge',`<ul class="jug-tips"><span class="jug-tips-title">Cómo debe ser la foto de tu cédula</span>
+          <li>La cédula <strong>completa</strong> dentro de la guía, sobre una superficie plana.</li>
+          <li>Con <strong>buena luz</strong>, los textos y tu foto deben leerse con nitidez.</li>
+          <li class="no">Sin sombras ni reflejos de luz sobre el documento.</li>
+          <li class="no">Sin dedos tapando datos, sin fotos borrosas ni cortadas.</li></ul>`)}
         ${jugCampoFoto('cedulaReverso','Foto de cédula — reverso','badge','')}
       </div>
 
@@ -2464,6 +2495,7 @@ async function jugEnviar(){
   if(!/\S+\s+\S+/.test(v('jNombres'))) return falla('Escribe tus dos nombres completos.');
   if(!/\S+\s+\S+/.test(v('jApellidos'))) return falla('Escribe tus dos apellidos completos.');
   if(!/^\d{10}$/.test(v('jCedula'))) return falla('La cédula debe tener 10 dígitos numéricos.');
+  if(!cedulaEcValida(v('jCedula'))) return falla('El número de cédula no es válido. Revisa los dígitos; debe ser el de tu cédula ecuatoriana.');
   if(!v('jDob')) return falla('Indica tu fecha de nacimiento.');
   if(!v('jPos')) return falla('Selecciona tu posición.');
   if(!/^09\d{8}$/.test(v('jPhone'))) return falla('El teléfono debe tener 10 dígitos y empezar con 09.');
