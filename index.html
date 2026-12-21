@@ -2011,6 +2011,7 @@ function regGoStep1(){
   if(!fundacion){err.textContent='La fecha de fundación es obligatoria.';err.style.display='block';return;}
   if(!dt){err.textContent='El nombre del DT es obligatorio.';err.style.display='block';return;}
   if(!/^\d{10}$/.test(cedula)){err.textContent='La cédula del DT debe tener 10 dígitos.';err.style.display='block';return;}
+  if(!cedulaEcValida(cedula)){err.textContent='La cédula del DT no es válida. Revisa los dígitos.';err.style.display='block';return;}
   if(!/^09\d{8}$/.test(phone)){err.textContent='El teléfono debe tener 10 dígitos y empezar con 09.';err.style.display='block';return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Ingresa un correo electrónico válido.';err.style.display='block';return;}
   document.getElementById('rSTeam').textContent=team;
@@ -2136,8 +2137,8 @@ async function regEnviar(){
 /* ===== INSCRIPCIÓN DE JUGADORES ===== */
 const JUG_CAMARAS={
   selfie:{facing:'user',guide:'oval',title:'Foto selfie carnet',hint:'Rostro dentro de la guía, de frente, fondo blanco y buena luz. Sin gafas, gorra ni aretes.',mirror:true},
-  cedulaFrente:{facing:'environment',guide:'card',title:'Cédula — frente',hint:'Cédula completa dentro de la guía, sin sombras ni reflejos, con texto legible.',mirror:false},
-  cedulaReverso:{facing:'environment',guide:'card',title:'Cédula — reverso',hint:'Cédula completa dentro de la guía, sin sombras ni reflejos, con texto legible.',mirror:false}
+  cedulaFrente:{facing:'environment',guide:'card',title:'Cédula — frente',hint:'Cédula recta, completa y dentro del cuadro, sin sombras ni reflejos, con texto legible.',mirror:false},
+  cedulaReverso:{facing:'environment',guide:'card',title:'Cédula — reverso',hint:'Cédula recta, completa y dentro del cuadro, sin sombras ni reflejos, con texto legible.',mirror:false}
 };
 let jugFotos={};
 let jugStream=null;
@@ -2193,10 +2194,16 @@ function renderJugadoresView(){
     <p style="font-size:12px;color:rgba(212,160,23,.9);line-height:1.6;margin:0"><strong>Recuerda:</strong> tus datos y fotos deben ser reales y verificables. Tu inscripción queda pendiente hasta que el DT de tu club la confirme. Cada cédula puede inscribirse en un solo club.</p>
   </div>
 
+  <div style="display:flex;align-items:flex-start;gap:10px;background:rgba(224,32,32,.08);border:1px solid rgba(224,32,32,.35);border-radius:10px;padding:12px 14px;margin:-10px 0 22px">
+    <span class="material-symbols-outlined" style="font-size:18px;color:var(--red);flex-shrink:0;margin-top:1px">visibility</span>
+    <p style="font-size:12px;color:var(--text2);line-height:1.6;margin:0"><strong style="color:#fff">Solo jugadores con cédula ecuatoriana</strong> (no se admiten extranjeros). Tus datos y fotos se <strong style="color:#fff">revisan manualmente</strong>: si la selfie o la cédula no cumplen las indicaciones, tu inscripción será <strong style="color:#fff">rechazada</strong>.</p>
+  </div>
+
   <div id="jSuccess" style="display:none" class="reg-success">
     <span class="material-symbols-outlined reg-success-icon" style="font-variation-settings:'FILL' 1">check_circle</span>
     <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;letter-spacing:1px;color:#fff;margin:0 0 10px">¡Inscripción recibida!</h2>
     <p style="font-size:14px;color:var(--text3);max-width:40ch;margin:0 auto 20px">Quedaste inscrito en <b id="jSuccessClub" style="color:#fff"></b>. El DT de tu club confirmará tu cupo en la nómina.</p>
+    <p style="font-size:12px;color:var(--text3);max-width:44ch;margin:-8px auto 20px">Tus datos y fotos serán <b style="color:#fff">revisados manualmente</b>. Si no cumplen las indicaciones, tu inscripción será rechazada.</p>
     <button class="reg-btn-ghost" onclick="jugOtro()">Inscribir a otro jugador</button>
   </div>
 
@@ -2260,11 +2267,14 @@ function renderJugadoresView(){
           <li class="no">Sin aretes, cadenas ni otros accesorios.</li>
           <li class="no">Sin filtros, sin otras personas en la foto.</li></ul>`)}
         ${jugCampoFoto('cedulaFrente','Foto de cédula — frente','badge',`<ul class="jug-tips"><span class="jug-tips-title">Cómo debe ser la foto de tu cédula</span>
-          <li>La cédula <strong>completa</strong> dentro de la guía, sobre una superficie plana.</li>
-          <li>Con <strong>buena luz</strong>, los textos y tu foto deben leerse con nitidez.</li>
+          <li>Cédula <strong>recta y horizontal</strong>, sobre una superficie plana, <strong>dentro del cuadro</strong> de la guía.</li>
+          <li>La cédula <strong>completa</strong>: que se vean las 4 esquinas y los bordes.</li>
+          <li>Con <strong>buena luz</strong>: el texto, los números y tu foto deben leerse con nitidez.</li>
           <li class="no">Sin sombras ni reflejos de luz sobre el documento.</li>
-          <li class="no">Sin dedos tapando datos, sin fotos borrosas ni cortadas.</li></ul>`)}
-        ${jugCampoFoto('cedulaReverso','Foto de cédula — reverso','badge','')}
+          <li class="no">Sin inclinar, sin dedos tapando datos, sin fotos borrosas ni cortadas.</li></ul>`)}
+        ${jugCampoFoto('cedulaReverso','Foto de cédula — reverso','badge',`<ul class="jug-tips"><span class="jug-tips-title">Mismas reglas que el frente</span>
+          <li>Cédula <strong>recta</strong>, completa y <strong>dentro del cuadro</strong>, con texto legible.</li>
+          <li class="no">Sin sombras, reflejos, dedos ni partes cortadas.</li></ul>`)}
       </div>
 
       <label class="jug-consent">
@@ -2313,7 +2323,7 @@ function renderJugadoresView(){
     <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#fff;margin:0 0 16px">Términos y Condiciones del Jugador · LSMI 2027</h3>
     <div style="font-size:13px;color:var(--text3);line-height:1.7">
       <p style="margin:0 0 6px;color:var(--text2);font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:11px">Términos Generales</p>
-      <p style="margin:0 0 10px"><strong style="color:var(--text2)">1. Veracidad de datos y documentos.</strong> El jugador declara que sus nombres, número de cédula, fecha de nacimiento y demás información, así como las fotografías que adjunta, son verídicos y verificables. Datos falsos, documentos ajenos o alterados resultan en la anulación de la inscripción y en las sanciones que establezca el Reglamento de la Liga.</p>
+      <p style="margin:0 0 10px"><strong style="color:var(--text2)">1. Veracidad de datos y documentos.</strong> El jugador declara que sus nombres, número de cédula, fecha de nacimiento y demás información, así como las fotografías que adjunta, son verídicos y verificables. Datos falsos, documentos ajenos o alterados resultan en la anulación de la inscripción y en las sanciones que establezca el Reglamento de la Liga. Solo se admiten jugadores con cédula de identidad ecuatoriana. Las fotografías (selfie sin gafas, gorra ni accesorios, y cédula recta, completa y legible) se revisan manualmente, y la inscripción puede ser rechazada si no cumplen las indicaciones.</p>
       <p style="margin:0 0 10px"><strong style="color:var(--text2)">2. Tratamiento de datos personales.</strong> El jugador autoriza a la Liga San Miguel de Ibarra y a la plataforma NIX a tratar sus datos personales y fotografías, incluida la imagen de su cédula, con fines exclusivos de inscripción, verificación de identidad y carnetización en la LSMI 2027. Las fotografías de la cédula se almacenan en carpetas privadas, accesibles únicamente a la Comisión Técnica. Para solicitar la corrección o eliminación de sus datos puede escribir a la Comisión Técnica de la Liga.</p>
       <p style="margin:0 0 10px"><strong style="color:var(--text2)">3. Inscripción en un solo club.</strong> Cada cédula puede inscribirse en un único club durante la Temporada 2027. Para cambiar de club, el Director Técnico del club de origen debe liberar al jugador previamente.</p>
       <p style="margin:0 0 10px"><strong style="color:var(--text2)">4. Código de equipo.</strong> El jugador usa el código entregado por su Director Técnico únicamente para inscribirse en ese club. No debe compartirlo con terceros.</p>
