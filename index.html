@@ -423,6 +423,34 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .reg-success-icon{font-size:48px;color:var(--red);font-variation-settings:'FILL' 1;margin-bottom:16px}
 .reg-code-box{margin:20px auto;display:inline-block;background:#0d1117;border:1px dashed var(--red);border-radius:8px;padding:16px 24px}
 .reg-code-val{font-family:'Courier New',Courier,monospace;font-weight:900;font-size:26px;letter-spacing:.18em;color:var(--red)}
+/* ===== INSCRIPCIÓN JUGADORES ===== */
+.jug-section{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#fff;margin:26px 0 14px;padding-top:18px;border-top:1px solid var(--border)}
+.jug-hint{font-size:12px;color:var(--text3);margin:-2px 0 2px;line-height:1.5}
+.jug-photo{position:relative}
+.jug-photo-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#0d1117;border:1px dashed var(--border);border-radius:6px;padding:18px 12px;font-size:14px;color:var(--text3);cursor:pointer;font-family:inherit;transition:border-color 150ms var(--ease-out),color 150ms var(--ease-out),transform 100ms var(--ease-out)}
+.jug-photo-btn:active{transform:scale(0.98)}
+.jug-photo-btn.filled{border-style:solid;border-color:rgba(34,197,94,.45);color:var(--green)}
+.jug-photo-menu{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:var(--surf2);border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.jug-photo-menu.open{display:block}
+.jug-photo-menu button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;color:#fff;font-family:inherit;font-size:14px;padding:13px 14px;text-align:left;cursor:pointer}
+.jug-photo-menu button:not(:last-child){border-bottom:1px solid var(--border)}
+.jug-photo-status{font-size:13px;color:var(--green);margin-top:8px;display:none}
+.jug-photo-preview{max-width:160px;border-radius:8px;display:none;margin-top:10px;border:1px solid var(--border)}
+.jug-consent{display:flex;gap:10px;align-items:flex-start;background:var(--surf2);border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:20px;font-size:12px;color:var(--text3);line-height:1.6;cursor:pointer}
+.jug-consent input{margin-top:3px;accent-color:var(--red);flex-shrink:0;width:16px;height:16px}
+.jug-cam{display:none;position:fixed;inset:0;z-index:300;background:rgba(5,8,16,.97);flex-direction:column;align-items:center;justify-content:center;padding:24px 16px}
+.jug-cam.open{display:flex}
+.jug-cam-title{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;text-align:center}
+.jug-cam-view{position:relative;width:100%;max-width:380px;aspect-ratio:3/4;background:#000;border-radius:12px;overflow:hidden}
+.jug-cam-view video,.jug-cam-view canvas{width:100%;height:100%;object-fit:cover;display:block}
+.jug-cam-view video.mirror{transform:scaleX(-1)}
+.jug-cam-guide{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:2px dashed var(--gold);pointer-events:none}
+.jug-cam-guide.oval{width:60%;height:76%;border-radius:50%}
+.jug-cam-guide.card{width:84%;aspect-ratio:1.586;border-radius:10px}
+.jug-cam-hint{color:var(--text3);font-size:12.5px;margin-top:14px;text-align:center;max-width:340px}
+.jug-cam-ctrl{display:flex;align-items:center;gap:22px;margin-top:20px}
+.jug-cam-shot{width:64px;height:64px;border-radius:50%;background:var(--gold);border:4px solid #fff;cursor:pointer}
+.jug-cam-shot:active{transform:scale(0.95)}
 @media(max-width:600px){.reg-grid{grid-template-columns:1fr}.reg-stepper{flex-direction:column;gap:8px;border-bottom:none}.reg-step{border-bottom:none;border-left:2px solid transparent;padding:0 0 0 12px}.reg-step.active{border-left-color:var(--red);border-bottom-color:transparent}}
 /* ── CLUBES 2027 ── */
 .clubes-stats{display:flex;gap:1px;background:var(--border);border-bottom:1px solid var(--border)}
@@ -494,6 +522,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
     <button class="nav-btn active" onclick="switchView(this,'global')"><span class="material-symbols-outlined">home</span>Home</button>
     <button class="nav-btn" onclick="switchView(this,'clubes')"><span class="material-symbols-outlined">shield</span>Clubes 2027</button>
     <button class="nav-btn" onclick="switchView(this,'registro')"><span class="material-symbols-outlined">app_registration</span>Registra tu Club</button>
+    <button class="nav-btn" onclick="switchView(this,'jugadores')"><span class="material-symbols-outlined">person_add</span>Inscripción Jugadores</button>
   </div>
 </nav>
 
@@ -505,6 +534,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
   <div id="view-3era División 2" class="view"></div>
   <div id="view-clubes" class="view"></div>
   <div id="view-registro" class="view"></div>
+  <div id="view-jugadores" class="view"></div>
 </main>
 
 <!-- SHARE MODAL -->
@@ -609,9 +639,10 @@ function switchView(btn,id){
   btn.classList.add('active');
   document.getElementById('view-'+id).classList.add('active');
   curDiv=id;
-  document.title = id==='global' ? 'LSMI · Liga San Miguel de Ibarra 2026' : id==='registro' ? 'Registra tu Club · LSMI' : id+' · LSMI';
-  document.body.classList.toggle('division-activa', id!=='global'&&id!=='registro'&&id!=='clubes');
+  document.title = id==='global' ? 'LSMI · Liga San Miguel de Ibarra 2026' : id==='registro' ? 'Registra tu Club · LSMI' : id==='jugadores' ? 'Inscripción de Jugadores · LSMI' : id+' · LSMI';
+  document.body.classList.toggle('division-activa', id!=='global'&&id!=='registro'&&id!=='clubes'&&id!=='jugadores');
   if(id==='registro'){renderRegistroView();return;}
+  if(id==='jugadores'){renderJugadoresView();return;}
   if(id==='clubes'){renderClubesView();return;}
   if(id!=='global'){
     const activeSub=subState[id]||'pos';
@@ -1486,19 +1517,15 @@ buildGlobal();
 
 // Hash routing — permite lsmi.com.ec#registro como link directo
 (function(){
-  if(window.location.hash==='#registro'){
-    const btn=document.querySelector('.nav-btn[onclick*="registro"]');
-    if(btn) switchView(btn,'registro');
+  function irSegunHash(){
+    const h=window.location.hash.replace('#','');
+    const id=(h==='registro'||h==='jugadores'||h==='clubes')?h:(h===''||h==='home'?'global':null);
+    if(!id) return;
+    const btn=document.querySelector('.nav-btn[onclick*="\''+id+'\'"]');
+    if(btn) switchView(btn,id);
   }
-  window.addEventListener('hashchange',function(){
-    if(window.location.hash==='#registro'){
-      const btn=document.querySelector('.nav-btn[onclick*="registro"]');
-      if(btn) switchView(btn,'registro');
-    } else if(window.location.hash===''||window.location.hash==='#home'){
-      const btn=document.querySelector('.nav-btn[onclick*="global"]');
-      if(btn) switchView(btn,'global');
-    }
-  });
+  if(window.location.hash) setTimeout(irSegunHash,0);
+  window.addEventListener('hashchange',irSegunHash);
 })();
 
 // ---- SHARE FUNCTIONS ----
@@ -1698,6 +1725,14 @@ function clubesFiltrar(div,btn){
   renderClubesGrid();
 }
 
+function clubIni(c){return (c.nombre||'').split(' ').map(w=>w[0]||'').join('').replace(/[^\p{L}\p{N}]/gu,'').substring(0,3).toUpperCase();}
+function clubLogoHtml(c){
+  const ini=clubIni(c);
+  const m=/^https:\/\/(?:drive\.google\.com|lh3\.googleusercontent\.com)\/.*?(?:[?&]id=|\/d\/)([\w-]+)/.exec(c.logoUrl||'');
+  if(!m) return ini;
+  return `<img src="https://lh3.googleusercontent.com/d/${m[1]}=w300" referrerpolicy="no-referrer" alt="${escHtml(c.nombre)}" onerror="this.style.display='none';this.parentNode.textContent='${ini}'">`;
+}
+
 function renderClubesGrid(){
   const grid=document.getElementById('clubesGrid');
   if(!grid)return;
@@ -1707,18 +1742,17 @@ function renderClubesGrid(){
     return;
   }
   grid.innerHTML=lista.map((c,i)=>{
-    const ini=(c.nombre||'').split(' ').map(w=>w[0]).join('').substring(0,3).toUpperCase();
     const divClass=c.division.includes('1era')?'cdiv-1':c.division.includes('2da')?'cdiv-2':'cdiv-3';
     const divLabel=c.division.includes('1era')?'🥇 1era División - A':c.division.includes('2da')?'🥈 2da División - B':'🥉 3era División - C';
-    const logoHtml=c.logoUrl?`<img src="${c.logoUrl}" alt="${c.nombre}" onerror="this.style.display='none';this.parentNode.textContent='${ini}'">`:`${ini}`;
+    const logoHtml=clubLogoHtml(c);
     const fecha=c.fecha?new Date(c.fecha).toLocaleDateString('es-EC',{day:'2-digit',month:'short',year:'numeric'}):'—';
     const idx=clubesData.indexOf(c);
     return `<div class="club-card" style="animation:fadeUp 300ms var(--ease-out) ${i*40}ms both" onclick="abrirClubModal(${idx})">
       <div class="club-card-header">
         <div class="club-logo-box">${logoHtml}</div>
         <div class="club-name-box">
-          <div class="club-card-name">${c.nombre}</div>
-          <div class="club-card-city">📍 ${c.ciudad||'—'}</div>
+          <div class="club-card-name">${escHtml(c.nombre)}</div>
+          <div class="club-card-city">📍 ${escHtml(c.ciudad)||'—'}</div>
         </div>
       </div>
       <div class="club-div-badge ${divClass}">${divLabel}</div>
@@ -1733,10 +1767,9 @@ function renderClubesGrid(){
 function abrirClubModal(idx){
   const c=clubesData[idx];
   if(!c)return;
-  const ini=(c.nombre||'').split(' ').map(w=>w[0]).join('').substring(0,3).toUpperCase();
   const divClass=c.division.includes('1era')?'cdiv-1':c.division.includes('2da')?'cdiv-2':'cdiv-3';
   const divLabel=c.division.includes('1era')?'🥇 1era División - A':c.division.includes('2da')?'🥈 2da División - B':'🥉 3era División - C';
-  const logoHtml=c.logoUrl?`<img src="${c.logoUrl}" alt="${c.nombre}" onerror="this.style.display='none';this.parentNode.textContent='${ini}'">`:`${ini}`;
+  const logoHtml=clubLogoHtml(c);
   const fecha=c.fecha?new Date(c.fecha).toLocaleDateString('es-EC',{day:'2-digit',month:'long',year:'numeric'}):'—';
   const fundacion=c.fundacion?new Date(c.fundacion+'T00:00:00').toLocaleDateString('es-EC',{day:'2-digit',month:'long',year:'numeric'}):'—';
 
@@ -1749,8 +1782,8 @@ function abrirClubModal(idx){
       <div class="club-modal-header">
         <div class="club-modal-logo">${logoHtml}</div>
         <div>
-          <div class="club-modal-title">${c.nombre}</div>
-          <div class="club-modal-city">📍 ${c.ciudad||'—'}</div>
+          <div class="club-modal-title">${escHtml(c.nombre)}</div>
+          <div class="club-modal-city">📍 ${escHtml(c.ciudad)||'—'}</div>
           <div class="club-div-badge ${divClass}" style="margin-top:8px">${divLabel}</div>
         </div>
         <button class="club-modal-close" onclick="cerrarClubModal()">✕</button>
@@ -1759,11 +1792,11 @@ function abrirClubModal(idx){
         <div class="club-modal-grid">
           <div class="club-modal-field"><div class="club-modal-field-label">Fundación</div><div class="club-modal-field-val">${fundacion}</div></div>
           <div class="club-modal-field"><div class="club-modal-field-label">Fecha inscripción</div><div class="club-modal-field-val">${fecha}</div></div>
-          <div class="club-modal-field"><div class="club-modal-field-label">Director Técnico</div><div class="club-modal-field-val">${c.dt||'—'}</div></div>
-          <div class="club-modal-field"><div class="club-modal-field-label">Delegado reuniones</div><div class="club-modal-field-val">${c.delegado||'—'}</div></div>
+          <div class="club-modal-field"><div class="club-modal-field-label">Director Técnico</div><div class="club-modal-field-val">${escHtml(c.dt)||'—'}</div></div>
+          <div class="club-modal-field"><div class="club-modal-field-label">Delegado reuniones</div><div class="club-modal-field-val">${escHtml(c.delegado)||'—'}</div></div>
         </div>
-        ${c.resena?`<div class="club-modal-section"><div class="club-modal-section-title">📖 Reseña histórica</div><div class="club-modal-section-val">${c.resena}</div></div>`:''}
-        ${c.palmares?`<div class="club-modal-section"><div class="club-modal-section-title">🏆 Palmarés</div><div class="club-modal-section-val">${c.palmares}</div></div>`:''}
+        ${c.resena?`<div class="club-modal-section"><div class="club-modal-section-title">📖 Reseña histórica</div><div class="club-modal-section-val">${escHtml(c.resena)}</div></div>`:''}
+        ${c.palmares?`<div class="club-modal-section"><div class="club-modal-section-title">🏆 Palmarés</div><div class="club-modal-section-val">${escHtml(c.palmares)}</div></div>`:''}
       </div>
     </div>`;
   document.body.appendChild(overlay);
@@ -2093,6 +2126,364 @@ async function regEnviar(){
     }
   }
   intentarEnvio(2);
+}
+
+/* ===== INSCRIPCIÓN DE JUGADORES ===== */
+const JUG_CAMARAS={
+  selfie:{facing:'user',guide:'oval',title:'Foto selfie carnet',hint:'Ubica tu rostro dentro de la guía, con buena luz y fondo claro.',mirror:true},
+  cedulaFrente:{facing:'environment',guide:'card',title:'Cédula — frente',hint:'Encuadra la cédula completa dentro de la guía.',mirror:false},
+  cedulaReverso:{facing:'environment',guide:'card',title:'Cédula — reverso',hint:'Encuadra la cédula completa dentro de la guía.',mirror:false}
+};
+let jugFotos={};
+let jugStream=null;
+let jugCamTarget=null;
+
+function escHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function jugCampoFoto(key,label,icon,hint){
+  return `<div class="reg-field full">
+    <label class="reg-label">${label} <span class="req">*</span></label>
+    ${hint?`<p class="jug-hint">${hint}</p>`:''}
+    <div class="jug-photo">
+      <button type="button" class="jug-photo-btn" id="jf-${key}-btn" onclick="jugToggleMenu('${key}')"><span class="material-symbols-outlined">${icon}</span><span id="jf-${key}-lbl">Agregar foto</span></button>
+      <div class="jug-photo-menu" id="jf-${key}-menu">
+        <button type="button" onclick="jugElegir('${key}','camera')"><span class="material-symbols-outlined">photo_camera</span>Tomar foto</button>
+        <button type="button" onclick="jugElegir('${key}','gallery')"><span class="material-symbols-outlined">image</span>Subir foto</button>
+      </div>
+    </div>
+    <input type="file" id="jf-${key}-cam" accept="image/*" capture="${key==='selfie'?'user':'environment'}" style="display:none" onchange="jugArchivo(this,'${key}')">
+    <input type="file" id="jf-${key}-gal" accept="image/*" style="display:none" onchange="jugArchivo(this,'${key}')">
+    <div class="jug-photo-status" id="jf-${key}-st">✓ Foto lista</div>
+    <img class="jug-photo-preview" id="jf-${key}-img" alt="Vista previa">
+  </div>`;
+}
+
+function renderJugadoresView(){
+  const el=document.getElementById('view-jugadores');
+  if(el.dataset.ready==='1'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  el.dataset.ready='1';
+  el.innerHTML=`
+<div class="reg-wrap">
+  <p class="reg-title">Inscripción de Jugadores</p>
+  <p class="reg-sub">Inscríbete en la nómina de tu club para la Liga San Miguel de Ibarra <strong style="color:var(--red)">2027</strong>. Necesitas el <strong style="color:#fff">código de equipo</strong> que te entregó tu DT.</p>
+
+  <div style="display:flex;align-items:flex-start;gap:10px;background:rgba(212,160,23,.1);border:1px solid rgba(212,160,23,.35);border-radius:10px;padding:12px 14px;margin-bottom:22px">
+    <span class="material-symbols-outlined" style="font-size:18px;color:var(--gold);flex-shrink:0;margin-top:1px">info</span>
+    <p style="font-size:12px;color:rgba(212,160,23,.9);line-height:1.6;margin:0"><strong>Recuerda:</strong> tus datos y fotos deben ser reales y verificables. Tu inscripción queda pendiente hasta que el DT de tu club la confirme. Cada cédula puede inscribirse en un solo club.</p>
+  </div>
+
+  <div id="jSuccess" style="display:none" class="reg-success">
+    <span class="material-symbols-outlined reg-success-icon" style="font-variation-settings:'FILL' 1">check_circle</span>
+    <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;letter-spacing:1px;color:#fff;margin:0 0 10px">¡Inscripción recibida!</h2>
+    <p style="font-size:14px;color:var(--text3);max-width:40ch;margin:0 auto 20px">Quedaste inscrito en <b id="jSuccessClub" style="color:#fff"></b>. El DT de tu club confirmará tu cupo en la nómina.</p>
+    <button class="reg-btn-ghost" onclick="jugOtro()">Inscribir a otro jugador</button>
+  </div>
+
+  <div id="jForm">
+    <div class="reg-card">
+      <div class="reg-grid">
+        <div class="reg-field full">
+          <label class="reg-label">Club <span class="req">*</span></label>
+          <select class="reg-select" id="jClub" disabled><option value="">Cargando clubes…</option></select>
+        </div>
+        <div class="reg-field full">
+          <label class="reg-label">Código de equipo <span class="req">*</span></label>
+          <p class="jug-hint">Te lo da tu DT. Sin este código no puedes inscribirte.</p>
+          <input class="reg-input" id="jCode" type="text" placeholder="LSMI-2027-XXXX" maxlength="14" autocomplete="off" style="text-transform:uppercase;font-family:'Courier New',Courier,monospace;letter-spacing:.08em">
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">Nombres completos <span class="req">*</span></label>
+          <input class="reg-input" id="jNombres" type="text" placeholder="Ej. Juan Carlos" autocomplete="given-name">
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">Apellidos completos <span class="req">*</span></label>
+          <input class="reg-input" id="jApellidos" type="text" placeholder="Ej. Pérez Andrade" autocomplete="family-name">
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">Cédula <span class="req">*</span></label>
+          <input class="reg-input" id="jCedula" type="text" placeholder="10 dígitos" inputmode="numeric" maxlength="10">
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">Fecha de nacimiento <span class="req">*</span></label>
+          <input class="reg-input" id="jDob" type="date">
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">Posición <span class="req">*</span></label>
+          <select class="reg-select" id="jPos">
+            <option value="">— Seleccionar —</option>
+            <option>Portero</option><option>Defensa</option><option>Mediocampista</option><option>Delantero</option>
+          </select>
+        </div>
+        <div class="reg-field">
+          <label class="reg-label">Teléfono <span class="req">*</span></label>
+          <input class="reg-input" id="jPhone" type="tel" placeholder="09XXXXXXXX" inputmode="numeric" maxlength="10">
+        </div>
+        <div class="reg-field full">
+          <label class="reg-label">Correo electrónico <span class="req">*</span></label>
+          <input class="reg-input" id="jEmail" type="email" placeholder="Correo real para verificación" autocomplete="email">
+        </div>
+        <div class="reg-field full">
+          <label class="reg-label">Club en el que jugaste en 2026 (opcional)</label>
+          <p class="jug-hint">Si vienes de otro club de la liga, escríbelo aquí.</p>
+          <input class="reg-input" id="jPrev" type="text" placeholder="Ej. Deportivo Norte">
+        </div>
+      </div>
+
+      <div class="jug-section">Fotos</div>
+      <div class="reg-grid">
+        ${jugCampoFoto('selfie','Foto selfie carnet','photo_camera','Con luz clara, de frente y con fondo de pared blanco o similar.')}
+        ${jugCampoFoto('cedulaFrente','Foto de cédula — frente','badge','')}
+        ${jugCampoFoto('cedulaReverso','Foto de cédula — reverso','badge','')}
+      </div>
+
+      <label class="jug-consent">
+        <input type="checkbox" id="jConsent">
+        <span>Autorizo a la Liga San Miguel de Ibarra y a la plataforma NIX (sistema piloto) a tratar mis datos personales y fotografías, incluida la imagen de mi cédula, con fines exclusivos de inscripción, verificación de identidad y carnetización en la LSMI 2027. Declaro que los datos son verídicos y, si soy menor de edad, que cuento con la autorización de mi representante legal.</span>
+      </label>
+
+      <div class="reg-err" id="jErr"></div>
+    </div>
+    <div class="reg-nav">
+      <span></span>
+      <button class="reg-btn-red" id="jSubmit" onclick="jugEnviar()" disabled>Enviar inscripción</button>
+    </div>
+  </div>
+</div>`;
+
+  document.getElementById('jDob').max=new Date().toISOString().slice(0,10);
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('.jug-photo')) document.querySelectorAll('.jug-photo-menu.open').forEach(m=>m.classList.remove('open'));
+  });
+  if(!document.getElementById('jugCam')){
+    document.body.insertAdjacentHTML('beforeend',`
+<div class="jug-cam" id="jugCam">
+  <div class="jug-cam-title" id="jugCamTitle"></div>
+  <div class="jug-cam-view">
+    <video id="jugCamVideo" autoplay playsinline muted></video>
+    <canvas id="jugCamCanvas" style="display:none"></canvas>
+    <div class="jug-cam-guide" id="jugCamGuide"></div>
+  </div>
+  <p class="jug-cam-hint" id="jugCamHint"></p>
+  <div class="jug-cam-ctrl" id="jugCamLive">
+    <button type="button" class="reg-btn-ghost" onclick="jugCamCerrar()">Cancelar</button>
+    <button type="button" class="jug-cam-shot" onclick="jugCamCapturar()" aria-label="Capturar foto"></button>
+    <span style="width:70px"></span>
+  </div>
+  <div class="jug-cam-ctrl" id="jugCamReview" style="display:none">
+    <button type="button" class="reg-btn-ghost" onclick="jugCamRepetir()">Repetir</button>
+    <button type="button" class="reg-btn-red" onclick="jugCamUsar()">Usar esta foto</button>
+  </div>
+</div>`);
+  }
+  jugCargarClubes();
+}
+
+async function jugCargarClubes(){
+  const sel=document.getElementById('jClub');
+  const btn=document.getElementById('jSubmit');
+  try{
+    const res=await fetch(LSMI_REG_URL+'?action=equipos');
+    const data=JSON.parse(await res.text());
+    const eq=data.equipos||[];
+    if(!eq.length){sel.innerHTML='<option value="">Aún no hay clubes habilitados</option>';return;}
+    const grupos={};
+    eq.forEach(e=>{(grupos[e.division]=grupos[e.division]||[]).push(e.nombre);});
+    sel.innerHTML='<option value="">— Selecciona tu club —</option>'+Object.keys(grupos).sort().map(d=>
+      `<optgroup label="${escHtml(d)}">`+grupos[d].map(n=>`<option value="${escHtml(n)}">${escHtml(n)}</option>`).join('')+'</optgroup>').join('');
+    sel.disabled=false;
+    btn.disabled=false;
+  }catch(e){
+    sel.innerHTML='<option value="">No se pudo cargar la lista de clubes</option>';
+    const err=document.getElementById('jErr');
+    err.textContent='No se pudo cargar la lista de clubes. Recarga la página e inténtalo de nuevo.';
+    err.style.display='block';
+  }
+}
+
+function jugToggleMenu(key){
+  const menu=document.getElementById('jf-'+key+'-menu');
+  const abierto=menu.classList.contains('open');
+  document.querySelectorAll('.jug-photo-menu.open').forEach(m=>m.classList.remove('open'));
+  if(!abierto) menu.classList.add('open');
+}
+
+function jugElegir(key,modo){
+  document.getElementById('jf-'+key+'-menu').classList.remove('open');
+  if(modo==='camera') jugCamAbrir(key);
+  else document.getElementById('jf-'+key+'-gal').click();
+}
+
+function jugMarcarFoto(key,dataUrl){
+  jugFotos[key]=dataUrl;
+  const img=document.getElementById('jf-'+key+'-img');
+  img.src=dataUrl;img.style.display='block';
+  const st=document.getElementById('jf-'+key+'-st');
+  st.textContent='✓ Foto lista';st.style.display='block';
+  document.getElementById('jf-'+key+'-lbl').textContent='Cambiar foto';
+  document.getElementById('jf-'+key+'-btn').classList.add('filled');
+}
+
+async function jugArchivo(input,key){
+  const file=input.files[0];
+  if(!file) return;
+  const st=document.getElementById('jf-'+key+'-st');
+  st.textContent='Procesando…';st.style.display='block';
+  const raw=await new Promise(r=>{const rd=new FileReader();rd.onload=()=>r(rd.result);rd.readAsDataURL(file);});
+  jugMarcarFoto(key,await regResizeImg(raw,1100,0.82));
+  input.value='';
+}
+
+async function jugCamAbrir(key){
+  jugCamTarget=key;
+  const cfg=JUG_CAMARAS[key];
+  const video=document.getElementById('jugCamVideo');
+  document.getElementById('jugCamTitle').textContent=cfg.title;
+  document.getElementById('jugCamHint').textContent=cfg.hint;
+  document.getElementById('jugCamGuide').className='jug-cam-guide '+cfg.guide;
+  video.className=cfg.mirror?'mirror':'';
+  video.style.display='block';
+  document.getElementById('jugCamCanvas').style.display='none';
+  document.getElementById('jugCamLive').style.display='flex';
+  document.getElementById('jugCamReview').style.display='none';
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    document.getElementById('jf-'+key+'-cam').click();
+    return;
+  }
+  document.getElementById('jugCam').classList.add('open');
+  try{
+    jugStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:cfg.facing},audio:false});
+    video.srcObject=jugStream;
+  }catch(e){
+    jugCamCerrar();
+    document.getElementById('jf-'+key+'-cam').click();
+  }
+}
+
+function jugCamCerrar(){
+  document.getElementById('jugCam').classList.remove('open');
+  if(jugStream){jugStream.getTracks().forEach(t=>t.stop());jugStream=null;}
+}
+
+function jugCamCapturar(){
+  const video=document.getElementById('jugCamVideo');
+  const canvas=document.getElementById('jugCamCanvas');
+  canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+  const ctx=canvas.getContext('2d');
+  if(video.classList.contains('mirror')){ctx.translate(canvas.width,0);ctx.scale(-1,1);}
+  ctx.drawImage(video,0,0);
+  video.style.display='none';canvas.style.display='block';
+  document.getElementById('jugCamLive').style.display='none';
+  document.getElementById('jugCamReview').style.display='flex';
+}
+
+function jugCamRepetir(){
+  document.getElementById('jugCamVideo').style.display='block';
+  document.getElementById('jugCamCanvas').style.display='none';
+  document.getElementById('jugCamLive').style.display='flex';
+  document.getElementById('jugCamReview').style.display='none';
+}
+
+function jugCamUsar(){
+  const canvas=document.getElementById('jugCamCanvas');
+  const key=jugCamTarget;
+  canvas.toBlob(async blob=>{
+    const raw=await new Promise(r=>{const rd=new FileReader();rd.onload=()=>r(rd.result);rd.readAsDataURL(blob);});
+    jugMarcarFoto(key,await regResizeImg(raw,1100,0.82));
+    jugCamCerrar();
+  },'image/jpeg',0.92);
+}
+
+async function jugPost(payload,intentos){
+  intentos=intentos||0;
+  let result;
+  try{
+    const ctrl=new AbortController();
+    const t=setTimeout(()=>ctrl.abort(),25000);
+    let text;
+    try{
+      const res=await fetch(LSMI_REG_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:ctrl.signal});
+      text=await res.text();
+    }finally{clearTimeout(t);}
+    result=JSON.parse(text);
+  }catch(e){
+    if(intentos>=2) throw new Error('No pudimos confirmar el envío. Es posible que tu inscripción sí se haya guardado: consulta con tu DT antes de volver a intentarlo.');
+    await new Promise(r=>setTimeout(r,2500));
+    const re=await jugPost(payload,intentos+1);
+    if(!re.ok&&/ya est(á|a) registrada|ya fue usado/i.test(re.message||'')) return {ok:true};
+    return re;
+  }
+  if(!result.ok&&/error de servicio|service error|tiempo de espera|timeout|quota|l[ií]mite diario/i.test(result.message||'')&&intentos<2){
+    await new Promise(r=>setTimeout(r,2500));
+    return jugPost(payload,intentos+1);
+  }
+  return result;
+}
+
+async function jugEnviar(){
+  const err=document.getElementById('jErr');
+  const btn=document.getElementById('jSubmit');
+  const v=id=>document.getElementById(id).value.trim();
+  const falla=m=>{err.textContent=m;err.style.display='block';};
+  err.style.display='none';
+
+  if(!v('jClub')) return falla('Selecciona tu club.');
+  if(!v('jCode')) return falla('Escribe el código de equipo que te dio tu DT.');
+  if(!/\S+\s+\S+/.test(v('jNombres'))) return falla('Escribe tus dos nombres completos.');
+  if(!/\S+\s+\S+/.test(v('jApellidos'))) return falla('Escribe tus dos apellidos completos.');
+  if(!/^\d{10}$/.test(v('jCedula'))) return falla('La cédula debe tener 10 dígitos numéricos.');
+  if(!v('jDob')) return falla('Indica tu fecha de nacimiento.');
+  if(!v('jPos')) return falla('Selecciona tu posición.');
+  if(!/^09\d{8}$/.test(v('jPhone'))) return falla('El teléfono debe tener 10 dígitos y empezar con 09.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('jEmail'))) return falla('Escribe un correo electrónico válido.');
+  if(!jugFotos.selfie) return falla('Agrega tu foto selfie carnet.');
+  if(!jugFotos.cedulaFrente||!jugFotos.cedulaReverso) return falla('Agrega las dos fotos de tu cédula (frente y reverso).');
+  if(!document.getElementById('jConsent').checked) return falla('Debes autorizar el tratamiento de tus datos personales para inscribirte.');
+
+  btn.disabled=true;btn.textContent='Subiendo tus datos y fotos...';
+  const payload={
+    type:'jugador',
+    teamName:v('jClub'),
+    teamCode:v('jCode').toUpperCase(),
+    nombres:v('jNombres'),
+    apellidos:v('jApellidos'),
+    cedula:v('jCedula'),
+    dob:v('jDob'),
+    position:v('jPos'),
+    email:v('jEmail'),
+    phone:v('jPhone'),
+    clubAnterior:v('jPrev'),
+    consentimiento:true,
+    fotoSelfie:jugFotos.selfie,
+    fotoCedulaFrente:jugFotos.cedulaFrente,
+    fotoCedulaReverso:jugFotos.cedulaReverso
+  };
+  try{
+    const r=await jugPost(payload);
+    if(!r.ok) throw new Error(r.message||'Error al guardar la inscripción.');
+    document.getElementById('jSuccessClub').textContent=payload.teamName;
+    document.getElementById('jForm').style.display='none';
+    document.getElementById('jSuccess').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }catch(e){
+    falla(e.message);
+  }finally{
+    btn.disabled=false;btn.textContent='Enviar inscripción';
+  }
+}
+
+function jugOtro(){
+  ['jNombres','jApellidos','jCedula','jDob','jPos','jPhone','jEmail','jPrev'].forEach(id=>{document.getElementById(id).value='';});
+  document.getElementById('jConsent').checked=false;
+  jugFotos={};
+  ['selfie','cedulaFrente','cedulaReverso'].forEach(k=>{
+    document.getElementById('jf-'+k+'-img').style.display='none';
+    document.getElementById('jf-'+k+'-st').style.display='none';
+    document.getElementById('jf-'+k+'-lbl').textContent='Agregar foto';
+    document.getElementById('jf-'+k+'-btn').classList.remove('filled');
+  });
+  document.getElementById('jSuccess').style.display='none';
+  document.getElementById('jForm').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>

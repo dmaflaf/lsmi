@@ -782,8 +782,14 @@ def procesar_todo(carpeta):
         'rivalesProximos':rivales_prox,'ultimos_por_equipo':ultimos_por_equipo,
         'proximaFecha':proxima_fecha,'fechaSancionados':fecha_sanc}
 
-def generar_html(datos):
-    return HTML.replace('__JSON__', json.dumps(datos, ensure_ascii=False))
+def generar_html(datos, base=None):
+    json_str = json.dumps(datos, ensure_ascii=False)
+    if base:
+        import re
+        nuevo, n = re.subn(r'^const DATA = .*;$', lambda m: 'const DATA = ' + json_str + ';', base, count=1, flags=re.M)
+        if n == 1:
+            return nuevo
+    return HTML.replace('__JSON__', json_str)
 
 HTML = r"""<!DOCTYPE html>
 <html lang="es">
@@ -2220,8 +2226,11 @@ function compartirWhatsApp(){
 if __name__=='__main__':
     carpeta=os.path.dirname(os.path.abspath(__file__))
     datos=procesar_todo(carpeta)
-    html=generar_html(datos)
     salida=os.path.join(carpeta,'index.html')
+    base=None
+    if os.path.exists(salida):
+        with open(salida,encoding='utf-8') as f: base=f.read()
+    html=generar_html(datos, base)
     with open(salida,'w',encoding='utf-8') as f: f.write(html)
     safe_print(f"\n[OK] Listo! -> {salida}")
     safe_print(f"   Logo: {'SI' if datos['logo'] else 'NO'}")
