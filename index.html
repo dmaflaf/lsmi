@@ -2309,8 +2309,14 @@ async function jugCargarClubes(){
   const sel=document.getElementById('jClub');
   const btn=document.getElementById('jSubmit');
   try{
-    const res=await fetch(LSMI_REG_URL+'?action=equipos');
-    const data=JSON.parse(await res.text());
+    let data=null,ultimo=null;
+    for(let i=0;i<3&&!data;i++){
+      try{
+        const res=await fetch(LSMI_REG_URL+'?action=equipos');
+        data=JSON.parse(await res.text());
+      }catch(e){ultimo=e; await new Promise(r=>setTimeout(r,1200*(i+1)));}
+    }
+    if(!data) throw ultimo||new Error('sin respuesta');
     const eq=data.equipos||[];
     if(!eq.length){sel.innerHTML='<option value="">Aún no hay clubes habilitados</option>';return;}
     const grupos={};
