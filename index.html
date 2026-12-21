@@ -2238,7 +2238,7 @@ function renderJugadoresView(){
 
       <label class="jug-consent">
         <input type="checkbox" id="jConsent">
-        <span>Autorizo a la Liga San Miguel de Ibarra y a la plataforma NIX (sistema piloto) a tratar mis datos personales y fotografías, incluida la imagen de mi cédula, con fines exclusivos de inscripción, verificación de identidad y carnetización en la LSMI 2027. Declaro que los datos son verídicos y, si soy menor de edad, que cuento con la autorización de mi representante legal.</span>
+        <span>Acepto los <a href="#" style="color:var(--red);text-decoration:underline" onclick="event.preventDefault();event.stopPropagation();document.getElementById('jTerminosModal').style.display='flex'">Términos y Condiciones</a> de inscripción de jugadores de la LSMI 2027 y autorizo a la Liga San Miguel de Ibarra y a la plataforma NIX (sistema piloto) a tratar mis datos personales y fotografías, incluida la imagen de mi cédula, para inscripción, verificación de identidad y carnetización. Declaro que los datos son verídicos y, si soy menor de edad, que cuento con la autorización de mi representante legal.</span>
       </label>
 
       <div class="reg-err" id="jErr"></div>
@@ -2272,6 +2272,33 @@ function renderJugadoresView(){
   <div class="jug-cam-ctrl" id="jugCamReview" style="display:none">
     <button type="button" class="reg-btn-ghost" onclick="jugCamRepetir()">Repetir</button>
     <button type="button" class="reg-btn-red" onclick="jugCamUsar()">Usar esta foto</button>
+  </div>
+</div>`);
+  }
+  if(!document.getElementById('jTerminosModal')){
+    document.body.insertAdjacentHTML('beforeend',`
+<div id="jTerminosModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:var(--surf);border:1px solid var(--border2);border-radius:16px;max-width:520px;width:100%;max-height:82vh;overflow-y:auto;padding:24px">
+    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#fff;margin:0 0 16px">Términos y Condiciones del Jugador · LSMI 2027</h3>
+    <div style="font-size:13px;color:var(--text3);line-height:1.7">
+      <p style="margin:0 0 6px;color:var(--text2);font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:11px">Términos Generales</p>
+      <p style="margin:0 0 10px"><strong style="color:var(--text2)">1. Veracidad de datos y documentos.</strong> El jugador declara que sus nombres, número de cédula, fecha de nacimiento y demás información, así como las fotografías que adjunta, son verídicos y verificables. Datos falsos, documentos ajenos o alterados resultan en la anulación de la inscripción y en las sanciones que establezca el Reglamento de la Liga.</p>
+      <p style="margin:0 0 10px"><strong style="color:var(--text2)">2. Tratamiento de datos personales.</strong> El jugador autoriza a la Liga San Miguel de Ibarra y a la plataforma NIX a tratar sus datos personales y fotografías, incluida la imagen de su cédula, con fines exclusivos de inscripción, verificación de identidad y carnetización en la LSMI 2027. Las fotografías de la cédula se almacenan en carpetas privadas, accesibles únicamente a la Comisión Técnica. Para solicitar la corrección o eliminación de sus datos puede escribir a la Comisión Técnica de la Liga.</p>
+      <p style="margin:0 0 10px"><strong style="color:var(--text2)">3. Inscripción en un solo club.</strong> Cada cédula puede inscribirse en un único club durante la Temporada 2027. Para cambiar de club, el Director Técnico del club de origen debe liberar al jugador previamente.</p>
+      <p style="margin:0 0 10px"><strong style="color:var(--text2)">4. Código de equipo.</strong> El jugador usa el código entregado por su Director Técnico únicamente para inscribirse en ese club. No debe compartirlo con terceros.</p>
+      <p style="margin:0 0 10px"><strong style="color:var(--text2)">5. Confirmación del club y de la Comisión.</strong> La inscripción digital queda pendiente hasta que el Director Técnico la confirme y la Comisión Técnica valide la documentación. Enviar el formulario no garantiza la habilitación para jugar.</p>
+      <p style="margin:0 0 10px"><strong style="color:var(--text2)">6. Reglamento.</strong> El jugador acepta cumplir el Reglamento Interno vigente de la Liga San Miguel de Ibarra para la Temporada 2027 y las resoluciones de la Comisión Técnica.</p>
+      <p style="margin:0 0 10px"><strong style="color:var(--text2)">7. Menores de edad.</strong> Si el jugador es menor de edad, declara contar con la autorización de su representante legal para inscribirse y para el tratamiento de sus datos y fotografías.</p>
+      <hr style="border:none;border-top:1px solid var(--border);margin:16px 0">
+      <p style="margin:0 0 6px;color:var(--text2);font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:11px">Artículo 4 — Descargo de Responsabilidad de la Plataforma Digital</p>
+      <p style="margin:0 0 8px;color:rgba(212,160,23,.8);font-size:12px">La presente plataforma opera bajo la denominación de <strong>sistema piloto</strong>, desarrollada y administrada por <strong>NIX</strong>, con autorización expresa de la Liga San Miguel de Ibarra para la gestión digital de inscripciones y estadísticas de la Temporada 2027.</p>
+      <p style="margin:0 0 10px"><strong style="color:var(--text2)">4.1 Ciberseguridad.</strong> NIX y la Liga no se responsabilizan por pérdidas, daños, accesos no autorizados, robo de datos o interrupciones derivados de ataques cibernéticos, hackeos, malware, phishing u otras amenazas digitales dirigidas contra la plataforma.</p>
+      <p style="margin:0 0 10px"><strong style="color:var(--text2)">4.2 Disponibilidad.</strong> La plataforma se proporciona "tal como está". NIX no garantiza disponibilidad ininterrumpida; las interrupciones por mantenimiento, fallas técnicas o fuerza mayor no generan derecho a indemnización.</p>
+      <p style="margin:0 0 10px"><strong style="color:var(--text2)">4.3 Pérdida de datos.</strong> Ante fallas técnicas o fuerza mayor, NIX adoptará medidas razonables de recuperación, sin garantizar la restauración íntegra de la información.</p>
+      <p style="margin:0 0 10px"><strong style="color:var(--text2)">4.4 Responsabilidad física.</strong> La plataforma es solo una herramienta administrativa. La Liga no asume responsabilidad por lesiones, accidentes, incidentes ni daños materiales ocurridos durante partidos, entrenamientos o actividades conexas al torneo.</p>
+      <p style="margin:0 0 0"><strong style="color:var(--text2)">4.5 Aceptación informada.</strong> Al enviar su inscripción, el jugador declara haber leído, entendido y aceptado estos términos, reconociendo el carácter piloto del sistema y los riesgos inherentes a su uso.</p>
+    </div>
+    <button class="reg-btn-red" onclick="document.getElementById('jTerminosModal').style.display='none';document.getElementById('jConsent').checked=true" style="margin-top:20px;width:100%">Acepto — Cerrar</button>
   </div>
 </div>`);
   }
