@@ -57,6 +57,31 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 @media(hover:hover) and (pointer:fine){.nav-btn:hover{color:var(--text2);background:rgba(255,255,255,.04)}}
 .nav-btn:active{transform:scale(0.97);transition:transform 100ms var(--ease-out)}
 .nav-btn.active{color:#fff;border-bottom-color:var(--red);background:var(--red-dim)}
+/* ===== REGISTRO DE EQUIPOS CERRADO ===== */
+.cz-wrap{max-width:520px;margin:0 auto;padding:24px 16px 40px;text-align:center}
+.cz-art{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.cz-letrero{transform-origin:240px 0;animation:czMece 4s ease-in-out infinite}
+.cz-balon{animation:czBota 1.3s cubic-bezier(.45,0,.55,1) infinite}
+.cz-sombra{transform-origin:240px 314px;animation:czSombra 1.3s cubic-bezier(.45,0,.55,1) infinite}
+.cz-haz{animation:czLuz 3s ease-in-out infinite}
+.cz-conf{opacity:0;animation:czCae linear infinite}
+.cz-sello{display:inline-block;margin:22px 0 8px;padding:5px 16px;border:1px solid var(--gold);border-radius:30px;color:var(--gold);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:12px;letter-spacing:3px;text-transform:uppercase}
+.cz-titulo{font-family:'Barlow Condensed',sans-serif;font-size:clamp(34px,10vw,52px);font-weight:900;text-transform:uppercase;color:#fff;line-height:1;margin:0 0 12px;text-wrap:balance}
+.cz-sub{font-size:14px;color:var(--text3);line-height:1.6;max-width:40ch;margin:0 auto 16px}
+.cz-sub strong{color:#fff}
+.cz-num{display:flex;flex-direction:column;align-items:center;margin:0 0 18px}
+.cz-num[hidden]{display:none}
+.cz-num b{font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:900;color:var(--red);line-height:1;font-variant-numeric:tabular-nums}
+.cz-num span{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--text3)}
+.cz-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.cz-lema{margin-top:24px;font-size:12px;font-style:italic;color:var(--text3)}
+@keyframes czMece{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+@keyframes czBota{0%,100%{transform:translateY(0)}50%{transform:translateY(-44px)}}
+@keyframes czSombra{0%,100%{transform:scale(1)}50%{transform:scale(.55)}}
+@keyframes czLuz{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes czCae{0%{opacity:0;transform:translateY(0)}10%{opacity:.9}90%{opacity:.8}100%{opacity:0;transform:translateY(300px)}}
+@media(prefers-reduced-motion:reduce){.cz-art *{animation:none!important}}
+
 /* En celular los 4 botones caben sin deslizar */
 @media(max-width:600px){.nav-inner{width:100%;padding:0;overflow:hidden}.nav-btn{flex:1;min-width:0;flex-direction:column;justify-content:center;gap:2px;padding:3px 2px;font-size:10px;line-height:1.05;letter-spacing:.5px;white-space:normal;text-align:center}}
 
@@ -1817,10 +1842,68 @@ function cerrarClubModal(){
 }
 // ── FIN CLUBES ──
 
+// Cambiar a false para volver a abrir el registro de equipos
+var REGISTRO_CLUBES_CERRADO=true;
+
+function irAVista(id){
+  const btn=document.querySelector('.nav-btn[onclick*="\''+id+'\'"]');
+  if(btn) switchView(btn,id);
+}
+
+function renderRegistroCerrado(el){
+  const luces=x=>`<g transform="translate(${x} 0)"><path class="cz-haz" d="M0 62 L-78 268 L78 268 Z" fill="url(#czHaz)"/>
+    <rect x="-4" y="62" width="8" height="200" fill="#3A4663"/><rect x="-30" y="34" width="60" height="32" rx="6" fill="#232D45" stroke="#0A0E1A" stroke-width="3"/>
+    <g fill="#FFF3C4"><circle cx="-18" cy="44" r="5"/><circle cx="0" cy="44" r="5"/><circle cx="18" cy="44" r="5"/><circle cx="-18" cy="57" r="5"/><circle cx="0" cy="57" r="5"/><circle cx="18" cy="57" r="5"/></g></g>`;
+  const confeti=Array.from({length:22},(_,i)=>`<rect class="cz-conf" x="${20+(i*71)%440}" y="-12" width="7" height="12" rx="2" fill="${['#E02020','#FFC21A','#22C55E','#3B82F6','#FFFFFF'][i%5]}" style="animation-delay:${(i*0.37%4).toFixed(2)}s;animation-duration:${(3.6+(i%5)*0.5).toFixed(1)}s"/>`).join('');
+  el.innerHTML=`
+<div class="cz-wrap">
+  <svg class="cz-art" viewBox="0 0 480 340" role="img" aria-label="Estadio con un letrero de cerrado">
+    <defs>
+      <linearGradient id="czCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1230"/><stop offset="1" stop-color="#1B2460"/></linearGradient>
+      <linearGradient id="czHaz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4" stop-opacity=".45"/><stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="480" height="340" rx="22" fill="url(#czCielo)"/>
+    <path d="M0 210 Q240 160 480 210 L480 262 L0 262 Z" fill="#141B3C"/>
+    <g fill="#3D4A7A">${Array.from({length:60},(_,i)=>`<circle cx="${12+(i%20)*24+(Math.floor(i/20)%2)*11}" cy="${214+Math.floor(i/20)*14-Math.round(18*Math.sin(((i%20)/19)*Math.PI))}" r="4"/>`).join('')}</g>
+    ${luces(62)}${luces(418)}
+    <path d="M0 258 L480 258 L480 318 Q480 340 458 340 L22 340 Q0 340 0 318 Z" fill="#14804A"/>
+    <g fill="#18945A"><path d="M60 258 L110 258 L70 340 L-10 340 Z"/><path d="M180 258 L232 258 L220 340 L150 340 Z"/><path d="M300 258 L352 258 L380 340 L310 340 Z"/></g>
+    <g fill="none" stroke="#DFF7EA" stroke-width="3" opacity=".75"><path d="M0 268 H480"/><ellipse cx="240" cy="304" rx="70" ry="22"/><path d="M240 268 V340"/></g>
+    <g class="cz-letrero">
+      <path d="M170 0 L152 88 M310 0 L328 88" stroke="#8C99B8" stroke-width="4" stroke-dasharray="7 4"/>
+      <rect x="112" y="84" width="256" height="112" rx="16" fill="#E02020" stroke="#0A0E1A" stroke-width="6"/>
+      <rect x="122" y="94" width="236" height="92" rx="10" fill="none" stroke="#FFC21A" stroke-width="3"/>
+      <text x="240" y="140" text-anchor="middle" font-family="'Barlow Condensed',Impact,sans-serif" font-weight="900" font-size="46" letter-spacing="3" fill="#fff">CERRADO</text>
+      <text x="240" y="174" text-anchor="middle" font-family="'Barlow Condensed',Impact,sans-serif" font-weight="800" font-size="24" letter-spacing="4" fill="#FFC21A">CUPOS COMPLETOS</text>
+    </g>
+    <ellipse class="cz-sombra" cx="240" cy="314" rx="30" ry="7" fill="#000" opacity=".35"/>
+    <g class="cz-balon"><g transform="translate(240 282)"><circle r="28" fill="#fff" stroke="#0A0E1A" stroke-width="3"/><path d="M0 -10 L10 -3 L6 9 L-6 9 L-10 -3 Z" fill="#0A0E1A"/><path d="M0 -10 V-28 M10 -3 L26 -9 M6 9 L17 23 M-6 9 L-17 23 M-10 -3 L-26 -9" stroke="#0A0E1A" stroke-width="3" fill="none"/></g></g>
+    ${confeti}
+  </svg>
+  <p class="cz-sello">Temporada 2027</p>
+  <h2 class="cz-titulo">¡Estamos completos!</h2>
+  <p class="cz-sub">El <strong>registro de equipos está cerrado</strong>. Gracias a todos los clubes por confiar en la Liga San Miguel de Ibarra.</p>
+  <div class="cz-num" id="czNum" hidden><b id="czTotal"></b><span>clubes inscritos</span></div>
+  <p class="cz-sub">¿Tu club ya está dentro? Ahora les toca a tus <strong>jugadores</strong>.</p>
+  <div class="cz-btns">
+    <button class="reg-btn-red" onclick="irAVista('jugadores')">Inscribir jugadores</button>
+    <button class="reg-btn-ghost" onclick="irAVista('clubes')">Ver clubes inscritos</button>
+  </div>
+  <p class="cz-lema">"Lealtad al deporte barrial"</p>
+</div>`;
+  fetch(LSMI_REG_URL+'?action=clubes').then(r=>r.json()).then(d=>{
+    const n=(d.clubes||[]).length;
+    if(!n) return;
+    document.getElementById('czTotal').textContent=n;
+    document.getElementById('czNum').hidden=false;
+  }).catch(()=>{});
+}
+
 function renderRegistroView(){
   const el=document.getElementById('view-registro');
   if(el.dataset.ready==='1'){window.scrollTo({top:0,behavior:'smooth'});return;}
   el.dataset.ready='1';
+  if(REGISTRO_CLUBES_CERRADO){renderRegistroCerrado(el);return;}
   el.innerHTML=`
 <div class="reg-wrap">
   <p class="reg-title">Registra tu Club</p>
