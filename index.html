@@ -57,6 +57,18 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 @media(hover:hover) and (pointer:fine){.nav-btn:hover{color:var(--text2);background:rgba(255,255,255,.04)}}
 .nav-btn:active{transform:scale(0.97);transition:transform 100ms var(--ease-out)}
 .nav-btn.active{color:#fff;border-bottom-color:var(--red);background:var(--red-dim)}
+/* ===== CONTADOR DE JUGADORES ===== */
+.jc{margin:0 0 22px}
+.jc[hidden]{display:none}
+.jc-cab{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3)}
+.jc-cab b{color:#fff;font-size:13px}
+.jc-punto{width:8px;height:8px;border-radius:50%;background:#22C55E;animation:jcPulso 1.8s ease-in-out infinite}
+.jc-fila{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.jc-item{background:var(--surf);border:1px solid var(--border);border-top:3px solid var(--c);border-radius:10px;padding:12px 4px;text-align:center}
+.jc-item b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.jc-item span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text3)}
+@keyframes jcPulso{50%{opacity:.35}}
+
 /* ===== REGISTRO DE EQUIPOS CERRADO ===== */
 .cz-wrap{max-width:520px;margin:0 auto;padding:24px 16px 40px;text-align:center}
 .cz-art{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
@@ -2265,14 +2277,56 @@ function jugCampoFoto(key,label,icon,hint){
   </div>`;
 }
 
+/* Contador en vivo de jugadores por serie. Se oculta si el servidor no responde con datos. */
+let conteoTimer=null;
+function conteoActualizar(){
+  const caja=document.getElementById('jConteo');
+  if(!caja||document.hidden||!document.getElementById('view-jugadores').classList.contains('active')) return;
+  fetch(LSMI_REG_URL+'?action=conteo').then(r=>r.json()).then(d=>{
+    if(!d.ok) return;
+    const series=d.series||{};
+    const porLetra=l=>Object.keys(series).filter(k=>k.trim().endsWith(l)).reduce((s,k)=>s+series[k],0);
+    conteoSubir('jcA',porLetra('A'));
+    conteoSubir('jcB',porLetra('B'));
+    conteoSubir('jcC',porLetra('C'));
+    conteoSubir('jcTotal',d.total||0);
+    caja.hidden=false;
+  }).catch(()=>{});
+}
+function conteoSubir(id,fin){
+  const el=document.getElementById(id);
+  const ini=+el.dataset.v||0;
+  if(ini===fin){el.textContent=fin;return;}
+  el.dataset.v=fin;
+  const t0=performance.now();
+  const paso=t=>{
+    const p=Math.min(1,(t-t0)/900);
+    el.textContent=Math.round(ini+(fin-ini)*(1-Math.pow(1-p,3)));
+    if(p<1) requestAnimationFrame(paso);
+  };
+  requestAnimationFrame(paso);
+  setTimeout(()=>{el.textContent=fin;},1000);
+}
+
 function renderJugadoresView(){
   const el=document.getElementById('view-jugadores');
+  if(!conteoTimer) conteoTimer=setInterval(conteoActualizar,60000);
+  setTimeout(conteoActualizar,0);
   if(el.dataset.ready==='1'){window.scrollTo({top:0,behavior:'smooth'});return;}
   el.dataset.ready='1';
   el.innerHTML=`
 <div class="reg-wrap">
   <p class="reg-title">Inscripción de Jugadores</p>
   <p class="reg-sub">Inscríbete en la nómina de tu club para la Liga San Miguel de Ibarra <strong style="color:var(--red)">2027</strong>. Necesitas el <strong style="color:#fff">código de equipo</strong> que te entregó tu DT.</p>
+
+  <div id="jConteo" class="jc" hidden>
+    <p class="jc-cab"><span class="jc-punto"></span>Jugadores inscritos en vivo · <b id="jcTotal">0</b></p>
+    <div class="jc-fila">
+      <div class="jc-item" style="--c:#F59E0B"><b id="jcA">0</b><span>Serie A</span></div>
+      <div class="jc-item" style="--c:#3B82F6"><b id="jcB">0</b><span>Serie B</span></div>
+      <div class="jc-item" style="--c:#22C55E"><b id="jcC">0</b><span>Serie C</span></div>
+    </div>
+  </div>
 
   <div style="display:flex;align-items:flex-start;gap:10px;background:rgba(212,160,23,.1);border:1px solid rgba(212,160,23,.35);border-radius:10px;padding:12px 14px;margin-bottom:22px">
     <span class="material-symbols-outlined" style="font-size:18px;color:var(--gold);flex-shrink:0;margin-top:1px">info</span>
