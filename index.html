@@ -57,6 +57,34 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 @media(hover:hover) and (pointer:fine){.nav-btn:hover{color:var(--text2);background:rgba(255,255,255,.04)}}
 .nav-btn:active{transform:scale(0.97);transition:transform 100ms var(--ease-out)}
 .nav-btn.active{color:#fff;border-bottom-color:var(--red);background:var(--red-dim)}
+/* ===== PANEL DEL DT ===== */
+@media(max-width:600px){.nav-btn[onclick*="'dt'"]{letter-spacing:0}}
+#dtPanel[hidden],#dtLogin[hidden]{display:none}
+.dt-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.dt-club{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900;text-transform:uppercase;color:#fff;line-height:1;margin:0}
+.dt-serie{font-size:12px;color:var(--text3);margin:4px 0 0}
+.dt-aviso{text-align:center;background:rgba(224,32,32,.14);border:3px solid var(--red);border-radius:14px;padding:18px 14px;margin-bottom:18px}
+.dt-aviso>.material-symbols-outlined{font-size:46px;color:var(--gold)}
+.dt-aviso-t{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin:0}
+.dt-aviso-x{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900;text-transform:uppercase;color:#fff;line-height:1.1;margin:6px 0 8px;text-wrap:balance}
+.dt-aviso-x strong{color:#FF4D4D}
+.dt-aviso-s{font-size:13px;color:var(--text2);line-height:1.5;margin:0}
+.dt-resumen{font-size:13px;color:var(--text3);margin:0 0 10px}.dt-resumen b{color:#fff}
+.dt-lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dt-jug{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surf);border:1px solid var(--border);border-radius:12px;padding:12px}
+.dt-num{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:10px;border:2px dashed var(--border2);font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;color:var(--text3)}
+.dt-num.ok{border:2px solid var(--gold);color:var(--gold)}
+.dt-info{flex:1;min-width:150px}.dt-info b{display:block;font-size:14px;color:#fff}.dt-info span{font-size:11px;color:var(--text3)}
+.dt-asignar{display:flex;gap:6px;margin-left:auto}
+.dt-asignar input{width:64px;min-height:44px;text-align:center;font-size:16px;color:#fff;background:transparent;border:1px solid var(--border2);border-radius:8px}
+.dt-asignar button{min-height:44px;padding:0 14px;border:0;border-radius:8px;background:var(--red);color:#fff;font-weight:800;text-transform:uppercase;font-size:12px;cursor:pointer}
+.dt-fijo{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+.dt-fijo .material-symbols-outlined{font-size:16px}
+.dt-modal{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:16px}
+.dt-modal-caja{width:100%;max-width:340px;background:var(--surf);border:2px solid var(--red);border-radius:16px;padding:22px;text-align:center;display:grid;gap:10px}
+.dt-modal-n{font-family:'Barlow Condensed',sans-serif;font-size:80px;font-weight:900;color:var(--gold);line-height:1;margin:0}
+.dt-modal-j{font-size:16px;font-weight:700;color:#fff;margin:0}
+
 /* ===== CONTADOR DE JUGADORES ===== */
 .jc{margin:0 0 22px}
 .jc[hidden]{display:none}
@@ -567,6 +595,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
     <button class="nav-btn" onclick="switchView(this,'clubes')"><span class="material-symbols-outlined">shield</span>Clubes 2027</button>
     <button class="nav-btn" onclick="switchView(this,'registro')"><span class="material-symbols-outlined">app_registration</span>Registra tu Club</button>
     <button class="nav-btn" onclick="switchView(this,'jugadores')"><span class="material-symbols-outlined">person_add</span>Inscripción Jugadores</button>
+    <button class="nav-btn" onclick="switchView(this,'dt')"><span class="material-symbols-outlined">assignment_ind</span>Panel del DT</button>
   </div>
 </nav>
 
@@ -579,6 +608,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
   <div id="view-clubes" class="view"></div>
   <div id="view-registro" class="view"></div>
   <div id="view-jugadores" class="view"></div>
+  <div id="view-dt" class="view"></div>
 </main>
 
 <!-- SHARE MODAL -->
@@ -683,10 +713,11 @@ function switchView(btn,id){
   btn.classList.add('active');
   document.getElementById('view-'+id).classList.add('active');
   curDiv=id;
-  document.title = id==='global' ? 'LSMI · Liga San Miguel de Ibarra 2026' : id==='registro' ? 'Registra tu Club · LSMI' : id==='jugadores' ? 'Inscripción de Jugadores · LSMI' : id+' · LSMI';
-  document.body.classList.toggle('division-activa', id!=='global'&&id!=='registro'&&id!=='clubes'&&id!=='jugadores');
+  document.title = id==='global' ? 'LSMI · Liga San Miguel de Ibarra 2026' : id==='registro' ? 'Registra tu Club · LSMI' : id==='jugadores' ? 'Inscripción de Jugadores · LSMI' : id==='dt' ? 'Panel del DT · LSMI' : id+' · LSMI';
+  document.body.classList.toggle('division-activa', id!=='global'&&id!=='registro'&&id!=='clubes'&&id!=='jugadores'&&id!=='dt');
   if(id==='registro'){renderRegistroView();return;}
   if(id==='jugadores'){renderJugadoresView();return;}
+  if(id==='dt'){renderDtView();return;}
   if(id==='clubes'){renderClubesView();return;}
   if(id!=='global'){
     const activeSub=subState[id]||'pos';
@@ -1563,7 +1594,7 @@ buildGlobal();
 (function(){
   function irSegunHash(){
     const h=window.location.hash.replace('#','');
-    const id=(h==='registro'||h==='jugadores'||h==='clubes')?h:(h===''||h==='home'?'global':null);
+    const id=(h==='registro'||h==='jugadores'||h==='clubes'||h==='dt')?h:(h===''||h==='home'?'global':null);
     if(!id) return;
     const btn=document.querySelector('.nav-btn[onclick*="\''+id+'\'"]');
     if(btn) switchView(btn,id);
@@ -2239,6 +2270,125 @@ async function regEnviar(){
     }
   }
   intentarEnvio(2);
+}
+
+/* ===== PANEL DEL DT ===== */
+let dtCedula='';
+let dtDatos=null;
+
+function renderDtView(){
+  const el=document.getElementById('view-dt');
+  if(el.dataset.ready==='1'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  el.dataset.ready='1';
+  el.innerHTML=`
+<div class="reg-wrap">
+  <p class="reg-title">Panel del DT</p>
+  <div id="dtLogin">
+    <p class="reg-sub">Ingresa con la <strong style="color:#fff">cédula de la persona que inscribió al equipo</strong>.</p>
+    <form class="reg-card" onsubmit="event.preventDefault();dtEntrar()">
+      <div class="reg-field full">
+        <label class="reg-label" for="dtCed">Cédula</label>
+        <input class="reg-input" id="dtCed" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="10 dígitos">
+      </div>
+      <div class="reg-err" id="dtErr"></div>
+      <button type="submit" class="reg-btn-red" id="dtBtn" style="width:100%;margin-top:14px">Ingresar</button>
+    </form>
+  </div>
+  <div id="dtPanel" hidden></div>
+</div>`;
+}
+
+async function dtPedir(cuerpo){
+  const res=await fetch(LSMI_REG_URL,{method:'POST',body:JSON.stringify(cuerpo)});
+  return JSON.parse(await res.text());
+}
+
+async function dtEntrar(){
+  const err=document.getElementById('dtErr'), btn=document.getElementById('dtBtn');
+  const ced=document.getElementById('dtCed').value.trim();
+  const falla=m=>{err.textContent=m;err.style.display='block';};
+  err.style.display='none';
+  if(!/^\d{10}$/.test(ced)) return falla('Escribe los 10 dígitos de la cédula.');
+  btn.disabled=true;btn.textContent='Buscando tu equipo...';
+  try{
+    const d=await dtPedir({type:'dt_panel',cedula:ced});
+    if(!d.ok) falla(!d.message||d.message.startsWith('La cédula del DT no es válida')?'El panel se está activando. Inténtalo más tarde.':d.message);
+    else{dtCedula=ced;dtDatos=d;dtPintar();}
+  }catch(e){falla('No hay conexión. Inténtalo de nuevo.');}
+  btn.disabled=false;btn.textContent='Ingresar';
+}
+
+function dtSalir(){
+  dtCedula='';dtDatos=null;
+  document.getElementById('dtPanel').hidden=true;
+  document.getElementById('dtPanel').innerHTML='';
+  document.getElementById('dtLogin').hidden=false;
+  document.getElementById('dtCed').value='';
+}
+
+function dtPintar(){
+  const d=dtDatos, caja=document.getElementById('dtPanel');
+  const sinNumero=d.jugadores.filter(j=>!j.numero).length;
+  const filas=d.jugadores.map(j=>`
+    <li class="dt-jug">
+      <div class="dt-num ${j.numero?'ok':''}">${j.numero?escHtml(j.numero):'—'}</div>
+      <div class="dt-info">
+        <b>${escHtml(j.nombres)} ${escHtml(j.apellidos)}</b>
+        <span>${escHtml(j.posicion)} · C.I. ${escHtml(j.cedula)} · ${escHtml(j.estado)}</span>
+      </div>
+      ${j.numero
+        ?'<span class="dt-fijo"><span class="material-symbols-outlined">lock</span>Asignado</span>'
+        :`<div class="dt-asignar">
+            <input id="dtN${+j.id}" type="number" min="1" max="99" inputmode="numeric" placeholder="N.º" aria-label="Número de camiseta">
+            <button type="button" onclick="dtConfirmar(${+j.id})">Asignar</button>
+          </div>`}
+    </li>`).join('');
+  caja.innerHTML=`
+    <div class="dt-cab">
+      <div><p class="dt-club">${escHtml(d.club)}</p><p class="dt-serie">${escHtml(d.division)}</p></div>
+      <button type="button" class="reg-btn-ghost" onclick="dtSalir()">Salir</button>
+    </div>
+    <div class="dt-aviso" role="alert">
+      <span class="material-symbols-outlined">warning</span>
+      <p class="dt-aviso-t">¡Atención, DT!</p>
+      <p class="dt-aviso-x">El número de camiseta se asigna <strong>UNA SOLA VEZ</strong></p>
+      <p class="dt-aviso-s">Revisa bien antes de confirmar. Después no se puede cambiar.</p>
+    </div>
+    <p class="dt-resumen"><b>${d.jugadores.length}</b> de 30 jugadores inscritos · <b>${sinNumero}</b> sin número</p>
+    <div class="reg-err" id="dtErr2"></div>
+    ${d.jugadores.length?`<ul class="dt-lista">${filas}</ul>`:'<p class="reg-sub">Todavía no hay jugadores inscritos. Comparte el código de equipo con ellos.</p>'}`;
+  document.getElementById('dtLogin').hidden=true;
+  caja.hidden=false;
+}
+
+function dtConfirmar(id){
+  const err=document.getElementById('dtErr2');
+  const falla=m=>{err.textContent=m;err.style.display='block';err.scrollIntoView({block:'center'});};
+  err.style.display='none';
+  const n=Number(document.getElementById('dtN'+id).value);
+  if(!Number.isInteger(n)||n<1||n>99) return falla('Escribe un número entre 1 y 99.');
+  const usado=dtDatos.jugadores.find(j=>Number(j.numero)===n);
+  if(usado) return falla('El número '+n+' ya lo tiene '+usado.nombres+' '+usado.apellidos+'.');
+  const j=dtDatos.jugadores.find(x=>x.id===id);
+  const m=document.createElement('div');
+  m.className='dt-modal';
+  m.innerHTML=`<div class="dt-modal-caja">
+    <p class="dt-modal-n">${n}</p>
+    <p class="dt-modal-j">${escHtml(j.nombres)} ${escHtml(j.apellidos)}</p>
+    <p class="dt-aviso-s">Este número quedará fijo y <strong>no podrás cambiarlo</strong>.</p>
+    <button type="button" class="reg-btn-red" data-si>Sí, asignar el ${n}</button>
+    <button type="button" class="reg-btn-ghost" data-no>Cancelar</button>
+  </div>`;
+  document.body.appendChild(m);
+  m.querySelector('[data-no]').onclick=()=>m.remove();
+  m.querySelector('[data-si]').onclick=async e=>{
+    e.target.disabled=true;e.target.textContent='Guardando...';
+    try{
+      const d=await dtPedir({type:'dt_numero',cedula:dtCedula,id:id,numero:n,verifica:j.cedula.slice(-4)});
+      m.remove();
+      if(d.ok){j.numero=n;dtPintar();}else falla(d.message||'No se pudo guardar.');
+    }catch(x){m.remove();falla('No hay conexión. Sal y vuelve a ingresar para revisar si se guardó.');}
+  };
 }
 
 /* ===== INSCRIPCIÓN DE JUGADORES ===== */

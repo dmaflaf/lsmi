@@ -6,3 +6,6 @@ out2.txt
 .claude/
 # escudos se suben al repo
 apps-script/
+video/out/
+video/.cache/
+demo/
