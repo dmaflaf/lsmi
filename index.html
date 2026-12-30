@@ -84,6 +84,14 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .dt-modal-caja{width:100%;max-width:340px;background:var(--surf);border:2px solid var(--red);border-radius:16px;padding:22px;text-align:center;display:grid;gap:10px}
 .dt-modal-n{font-family:'Barlow Condensed',sans-serif;font-size:80px;font-weight:900;color:var(--gold);line-height:1;margin:0}
 .dt-modal-j{font-size:16px;font-weight:700;color:#fff;margin:0}
+.dt-ver{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--border2);border-radius:8px;background:transparent;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.dt-ver .material-symbols-outlined{font-size:18px}
+.dt-ok{font-size:13px;color:#22C55E;margin:10px 0 0;line-height:1.5}
+.dt-fotos{max-width:420px;max-height:90vh;overflow-y:auto;align-content:start}
+.dt-fotos figure{margin:0}.dt-fotos figcaption{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+.dt-foto{min-height:120px;display:grid;place-items:center;border:1px solid var(--border2);border-radius:10px;color:var(--text3);font-size:12px;overflow:hidden}
+.dt-foto img{display:block;width:100%;height:auto}
+.dt-mal{display:grid;gap:8px;border-top:1px solid var(--border2);padding-top:12px}
 
 /* ===== CONTADOR DE JUGADORES ===== */
 .jc{margin:0 0 22px}
@@ -2274,6 +2282,7 @@ async function regEnviar(){
 
 /* ===== PANEL DEL DT ===== */
 let dtCedula='';
+let dtClave='';
 let dtDatos=null;
 
 function renderDtView(){
@@ -2284,14 +2293,20 @@ function renderDtView(){
 <div class="reg-wrap">
   <p class="reg-title">Panel del DT</p>
   <div id="dtLogin">
-    <p class="reg-sub">Ingresa con la <strong style="color:#fff">cédula de la persona que inscribió al equipo</strong>.</p>
+    <p class="reg-sub">Ingresa con la <strong style="color:#fff">cédula de la persona que inscribió al equipo</strong> y tu clave. ¿No tienes clave? Escribe tu cédula y pulsa <strong style="color:#fff">Enviarme mi clave</strong>.</p>
     <form class="reg-card" onsubmit="event.preventDefault();dtEntrar()">
       <div class="reg-field full">
         <label class="reg-label" for="dtCed">Cédula</label>
         <input class="reg-input" id="dtCed" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="10 dígitos">
       </div>
+      <div class="reg-field full">
+        <label class="reg-label" for="dtCla">Clave</label>
+        <input class="reg-input" id="dtCla" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 dígitos">
+      </div>
       <div class="reg-err" id="dtErr"></div>
+      <p class="dt-ok" id="dtOk" role="status" hidden></p>
       <button type="submit" class="reg-btn-red" id="dtBtn" style="width:100%;margin-top:14px">Ingresar</button>
+      <button type="button" class="reg-btn-ghost" id="dtBtnClave" onclick="dtEnviarClave()" style="width:100%;margin-top:8px">Enviarme mi clave</button>
     </form>
   </div>
   <div id="dtPanel" hidden></div>
@@ -2307,19 +2322,22 @@ async function dtEntrar(){
   const err=document.getElementById('dtErr'), btn=document.getElementById('dtBtn');
   const ced=document.getElementById('dtCed').value.trim();
   const falla=m=>{err.textContent=m;err.style.display='block';};
-  err.style.display='none';
+  err.style.display='none';document.getElementById('dtOk').hidden=true;
   if(!/^\d{10}$/.test(ced)) return falla('Escribe los 10 dígitos de la cédula.');
+  const clave=document.getElementById('dtCla').value.trim();
+  if(!/^\d{6}$/.test(clave)) return falla('Escribe tu clave de 6 dígitos.');
   btn.disabled=true;btn.textContent='Buscando tu equipo...';
   try{
-    const d=await dtPedir({type:'dt_panel',cedula:ced});
+    const d=await dtPedir({type:'dt_panel',cedula:ced,clave:clave});
     if(!d.ok) falla(!d.message||d.message.startsWith('La cédula del DT no es válida')?'El panel se está activando. Inténtalo más tarde.':d.message);
-    else{dtCedula=ced;dtDatos=d;dtPintar();}
+    else{dtCedula=ced;dtClave=clave;dtDatos=d;dtPintar();}
   }catch(e){falla('No hay conexión. Inténtalo de nuevo.');}
   btn.disabled=false;btn.textContent='Ingresar';
 }
 
 function dtSalir(){
-  dtCedula='';dtDatos=null;
+  dtCedula='';dtClave='';dtDatos=null;
+  document.getElementById('dtCla').value='';
   document.getElementById('dtPanel').hidden=true;
   document.getElementById('dtPanel').innerHTML='';
   document.getElementById('dtLogin').hidden=false;
@@ -2336,6 +2354,7 @@ function dtPintar(){
         <b>${escHtml(j.nombres)} ${escHtml(j.apellidos)}</b>
         <span>${escHtml(j.posicion)} · C.I. ${escHtml(j.cedula)} · ${escHtml(j.estado)}</span>
       </div>
+      <button type="button" class="dt-ver" onclick="dtFotos(${+j.id})"><span class="material-symbols-outlined">photo_camera</span>Ver fotos</button>
       ${j.numero
         ?'<span class="dt-fijo"><span class="material-symbols-outlined">lock</span>Asignado</span>'
         :`<div class="dt-asignar">
@@ -2361,6 +2380,69 @@ function dtPintar(){
   caja.hidden=false;
 }
 
+function dtEnviarClave(){
+  const err=document.getElementById('dtErr'), ok=document.getElementById('dtOk'), btn=document.getElementById('dtBtnClave');
+  const ced=document.getElementById('dtCed').value.trim();
+  err.style.display='none';ok.hidden=true;
+  if(!/^\d{10}$/.test(ced)){err.textContent='Primero escribe los 10 dígitos de tu cédula.';err.style.display='block';return;}
+  btn.disabled=true;btn.textContent='Enviando...';
+  dtPedir({type:'dt_clave',cedula:ced}).then(d=>{
+    if(d.ok){ok.textContent='Te enviamos la clave a '+d.correo+'. Revisa también en spam.';ok.hidden=false;}
+    else{err.textContent=d.message||'El panel se está activando. Inténtalo más tarde.';err.style.display='block';}
+  }).catch(()=>{err.textContent='No hay conexión. Inténtalo de nuevo.';err.style.display='block';})
+  .finally(()=>{btn.disabled=false;btn.textContent='Enviarme mi clave';});
+}
+
+const DT_FOTOS=[['selfie','Selfie'],['frente','Cédula (frente)'],['reverso','Cédula (reverso)']];
+const DT_MOTIVOS=['Selfie con gorra, gafas o accesorios','Foto borrosa u oscura','Cédula cortada o con sombras','La selfie no coincide con la cédula','No pertenece al equipo'];
+
+function dtFotos(id){
+  const j=dtDatos.jugadores.find(x=>x.id===id);
+  const m=document.createElement('div');
+  m.className='dt-modal';
+  m.innerHTML=`<div class="dt-modal-caja dt-fotos">
+    <p class="dt-modal-j">${escHtml(j.nombres)} ${escHtml(j.apellidos)}</p>
+    ${DT_FOTOS.map(f=>`<figure><figcaption>${f[1]}</figcaption><div class="dt-foto" data-f="${f[0]}">Cargando...</div></figure>`).join('')}
+    <div class="dt-mal">
+      <p class="dt-aviso-s">¿Alguna foto está mal? Elimina la inscripción y pide al jugador que la <strong>repita</strong>.</p>
+      <select class="reg-input" aria-label="Motivo">
+        <option value="">— Elige el motivo —</option>
+        ${DT_MOTIVOS.map(x=>`<option>${x}</option>`).join('')}
+      </select>
+      <div class="reg-err"></div>
+      <button type="button" class="reg-btn-red" data-del>Eliminar inscripción</button>
+    </div>
+    <button type="button" class="reg-btn-ghost" data-no>Cerrar</button>
+  </div>`;
+  document.body.appendChild(m);
+  m.querySelector('[data-no]').onclick=()=>m.remove();
+  const cred={cedula:dtCedula,clave:dtClave,id:id,verifica:j.cedula.slice(-4)};
+  DT_FOTOS.forEach(f=>{
+    const caja=m.querySelector(`[data-f="${f[0]}"]`);
+    dtPedir(Object.assign({type:'dt_foto',foto:f[0]},cred)).then(d=>{
+      if(!d.ok) throw 0;
+      const img=new Image();img.alt=f[1];img.src=d.imagen;
+      caja.textContent='';caja.appendChild(img);
+    }).catch(()=>{caja.textContent='No se pudo cargar la foto.';});
+  });
+  const btn=m.querySelector('[data-del]'), sel=m.querySelector('select'), err=m.querySelector('.reg-err');
+  let seguro=false;
+  sel.onchange=()=>{seguro=false;btn.textContent='Eliminar inscripción';err.style.display='none';};
+  btn.onclick=async()=>{
+    if(!sel.value){err.textContent='Elige el motivo.';err.style.display='block';return;}
+    if(!seguro){seguro=true;btn.textContent='Toca otra vez para confirmar';return;}
+    btn.disabled=true;btn.textContent='Eliminando...';
+    try{
+      const d=await dtPedir(Object.assign({type:'dt_eliminar',motivo:sel.value},cred));
+      if(!d.ok) throw d.message;
+      m.remove();
+      dtDatos.jugadores=dtDatos.jugadores.filter(x=>x.id!==id);
+      dtPintar();
+    }catch(e){seguro=false;btn.disabled=false;btn.textContent='Eliminar inscripción';
+      err.textContent=typeof e==='string'?e:'No hay conexión. Sal y vuelve a ingresar.';err.style.display='block';}
+  };
+}
+
 function dtConfirmar(id){
   const err=document.getElementById('dtErr2');
   const falla=m=>{err.textContent=m;err.style.display='block';err.scrollIntoView({block:'center'});};
@@ -2384,7 +2466,7 @@ function dtConfirmar(id){
   m.querySelector('[data-si]').onclick=async e=>{
     e.target.disabled=true;e.target.textContent='Guardando...';
     try{
-      const d=await dtPedir({type:'dt_numero',cedula:dtCedula,id:id,numero:n,verifica:j.cedula.slice(-4)});
+      const d=await dtPedir({type:'dt_numero',cedula:dtCedula,clave:dtClave,id:id,numero:n,verifica:j.cedula.slice(-4)});
       m.remove();
       if(d.ok){j.numero=n;dtPintar();}else falla(d.message||'No se pudo guardar.');
     }catch(x){m.remove();falla('No hay conexión. Sal y vuelve a ingresar para revisar si se guardó.');}
